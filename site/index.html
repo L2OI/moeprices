@@ -1,387 +1,549 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MoePrices · 模型价格目录</title>
-    <style>
-      :root {
-        --ink: #172b26;
-        --green: #006849;
-        --lime: #d8f98a;
-        --line: #dce2db;
-        --muted: #586a62;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #f7f8f4;
-        color: var(--ink);
-        font:
-          14px/1.6 "Microsoft YaHei",
-          sans-serif;
-      }
-      main,
-      header,
-      footer {
-        width: min(1180px, 93%);
-        margin: auto;
-      }
-      header,
-      footer,
-      .flex,
-      .tools,
-      .tabs {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      header {
-        height: 78px;
-        border-bottom: 1px solid var(--line);
-      }
-      strong.logo {
-        font: bold 25px Georgia;
-        letter-spacing: -1px;
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      .logo svg {
-        width: 34px;
-      }
-      .push {
-        margin-left: auto;
-      }
-      a {
-        color: var(--green);
-      }
-      header a {
-        text-decoration: none;
-      }
-      button,
-      input,
-      select {
-        font: inherit;
-        color: inherit;
-        border: 1px solid #cdd6cf;
-        border-radius: 8px;
-        background: white;
-        padding: 9px 15px;
-        cursor: pointer;
-      }
-      button:hover,
-      select:hover {
-        border-color: var(--green);
-      }
-      button.active,
-      .primary {
-        color: white;
-        background: var(--green);
-        border-color: var(--green);
-      }
-      .hero {
-        margin: 38px 0 26px;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: end;
-        gap: 22px;
-      }
-      .label,
-      small,
-      .muted,
-      footer {
-        color: var(--muted);
-      }
-      .label {
-        font: 12px monospace;
-        letter-spacing: 2px;
-        color: var(--green);
-      }
-      h1 {
-        font-size: clamp(32px, 4vw, 49px);
-        letter-spacing: -2px;
-        line-height: 1.3;
-        margin: 8px 0;
-      }
-      p {
-        margin: 6px 0;
-      }
-      .stats {
-        font: 16px monospace;
-        display: flex;
-        gap: 25px;
-      }
-      .stats b {
-        font: 38px Georgia;
-        color: var(--green);
-        display: block;
-      }
-      .stats small {
-        font: 13px sans-serif;
-      }
-      .tools {
-        margin-bottom: 16px;
-        gap: 9px;
-      }
-      .tools input {
-        flex: 1;
-        min-width: 190px;
-        cursor: text;
-      }
-      .tabs {
-        gap: 4px;
-      }
-      .tabs button {
-        border: none;
-        padding: 9px 12px;
-      }
-      .list {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: 2.5fr 1fr 0.9fr 0.9fr 0.9fr 32px;
-        gap: 10px;
-        align-items: center;
-        padding: 15px 20px;
-        border: 0;
-        border-radius: 0;
-        text-align: left;
-        width: 100%;
-        border-top: 1px solid var(--line);
-        font-variant-numeric: tabular-nums;
-      }
-      .row:hover {
-        background: #f3f8ec;
-        border-color: var(--line);
-      }
-      .head,
-      .head:hover {
-        background: #e9eee7;
-        color: #455b50;
-        font-size: 13px;
-        border: 0;
-        padding-block: 12px;
-      }
-      .model {
-        font:
-          600 14px/1.6 Consolas,
-          monospace;
-        overflow-wrap: anywhere;
-      }
-      .model small {
-        font: 12px sans-serif;
-        display: block;
-      }
-      .num {
-        text-align: right;
-        font-family: Consolas, monospace;
-      }
-      .row > i {
-        font-style: normal;
-        text-align: center;
-        font-size: 18px;
-        color: var(--green);
-      }
-      .meta {
-        margin: 14px 0;
-      }
-      .chip {
-        font-size: 12px;
-        background: var(--lime);
-        padding: 3px 9px;
-        border-radius: 6px;
-      }
-      .tag {
-        color: var(--green);
-        font-size: 12px;
-      }
-      .blank {
-        text-align: center;
-        padding: 60px 15px;
-      }
-      dialog {
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 26px;
-        width: min(640px, 94vw);
-        color: inherit;
-        max-height: 88vh;
-      }
-      dialog::backdrop {
-        background: #0e251f66;
-      }
-      dialog h2 {
-        margin: 0;
-        overflow-wrap: anywhere;
-        max-width: 85%;
-      }
-      h3 {
-        font-size: 15px;
-        margin-bottom: 5px;
-      }
-      pre {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        background: #f0f4ed;
-        border-radius: 8px;
-        padding: 14px;
-        font:
-          13px/1.7 Consolas,
-          monospace;
-      }
-      footer {
-        padding: 25px 0 44px;
-      }
-      #notice {
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        color: white;
-        background: #173c30;
-        padding: 10px 18px;
-        border-radius: 8px;
-      }
-      #notice:empty {
-        display: none;
-      }
-      .detail {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        border-bottom: 1px solid var(--line);
-        padding: 7px 0;
-      }
-      .close {
-        padding: 4px 11px;
-        font-size: 20px;
-      }
-      .links {
-        margin: 20px 0;
-      }
-      .links a {
-        word-break: break-all;
-      }
-      @media (max-width: 740px) {
-        header {
-          height: 66px;
-        }
-        .hero {
-          grid-template-columns: 1fr;
-          margin: 22px 0;
-          gap: 10px;
-        }
-        .stats b {
-          display: inline;
-          font-size: 22px;
-          margin-right: 5px;
-        }
-        .row {
-          grid-template-columns: 1.65fr repeat(3, 0.82fr);
-          padding: 13px 9px;
-          gap: 4px;
-          font-size: 12px;
-        }
-        .row > i,
-        .vendor {
-          display: none;
-        }
-        .model {
-          font-size: 12px;
-        }
-        .tools input {
-          flex-basis: 100%;
-        }
-        .tools select {
-          flex: auto;
-          max-width: 47%;
-        }
-        .tabs {
-          width: 100%;
-        }
-        header a {
-          display: none;
-        }
-        .logo {
-          font-size: 21px !important;
-        }
-        .primary {
-          padding: 8px 12px;
-        }
-        dialog {
-          padding: 16px;
-        }
-      }
-    </style>
+    <title>MoePrices · 原厂模型价格目录与 NewAPI 订阅源</title>
+    <meta
+      name="description"
+      content="原厂公开模型价格目录与 NewAPI tiered_expr 分币种自动订阅源。"
+    />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("moeprices-theme");
+          var dark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.v4.css" />
   </head>
   <body>
-    <header>
-      <strong class="logo"
-        ><svg viewBox="0 0 36 36" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#006849" />
-          <path d="M7 25V11l11 11 11-11v14" fill="none" stroke="#d8f98a" stroke-width="4" /></svg
-        >MoePrices</strong
-      ><span class="push"></span><a href="https://github.com/L2OI/moeprices">GitHub ↗</a
-      ><button class="primary" id="subscribe">接入 NewAPI ↗</button>
-    </header>
-    <main>
-      <div class="hero">
-        <div>
-          <span class="label">MODEL PRICE INDEX</span>
-          <h1>模型价格目录</h1>
-          <p class="muted">原厂基础档 · 原币展示 · 选择模型查看阶梯、计费假设与表达式</p>
+    <div class="arch-shell" id="shell">
+      <!-- SpaceX Horizon Orbital Eclipse Backdrop & Cursor Micro-Dot Reveal -->
+      <div class="arch-horizon-backdrop" aria-hidden="true">
+        <div class="arch-horizon-arc arch-horizon-arc-light">
+          <svg viewBox="0 0 1400 320" preserveAspectRatio="xMidYMin slice">
+            <defs>
+              <radialGradient id="hz-day-atmo" cx="50%" cy="10%" r="58%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+                <stop offset="48%" stop-color="#f3f3f5" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#f3f3f5" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="hz-day-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#18181b" stop-opacity="0" />
+                <stop offset="18%" stop-color="#71717a" stop-opacity="0.11" />
+                <stop offset="50%" stop-color="#27272a" stop-opacity="0.22" />
+                <stop offset="82%" stop-color="#71717a" stop-opacity="0.11" />
+                <stop offset="100%" stop-color="#18181b" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient
+                id="hz-day-rim"
+                gradientUnits="userSpaceOnUse"
+                cx="700"
+                cy="102"
+                r="290"
+              >
+                <stop offset="0%" stop-color="#18181b" stop-opacity="0.44" />
+                <stop offset="38%" stop-color="#52525b" stop-opacity="0.18" />
+                <stop offset="74%" stop-color="#a1a1aa" stop-opacity="0.05" />
+                <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1400" height="220" fill="url(#hz-day-atmo)" />
+            <path
+              d="M -40 176.5 Q 700 28.5 1440 176.5 L 1440 320 L -40 320 Z"
+              fill="#f3f3f5"
+              opacity="0.94"
+            />
+            <path
+              d="M -40 176 Q 700 28 1440 176"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              opacity="0.86"
+            />
+            <path
+              d="M -40 176 Q 700 28 1440 176"
+              fill="none"
+              stroke="url(#hz-day-stroke)"
+              stroke-width="1.1"
+            />
+            <path
+              id="hz-day-rim-path"
+              d="M -40 176 Q 700 28 1440 176"
+              fill="none"
+              stroke="url(#hz-day-rim)"
+              stroke-width="1.45"
+            />
+          </svg>
         </div>
-        <div class="stats" id="stats"></div>
-      </div>
-      <div class="tools">
-        <input
-          id="query"
-          type="search"
-          placeholder="搜索模型或厂商…"
-          aria-label="搜索模型或厂商"
-        /><select id="provider" aria-label="厂商">
-          <option value="">全部厂商</option></select
-        ><select id="unit" aria-label="计费单位">
-          <option value="">全部单位</option>
-          <option value="million_tokens">百万 Token</option>
-          <option value="image">按张</option>
-          <option value="request">按次</option>
-        </select>
-        <div class="tabs" id="money">
-          <button class="active" data-value="">全部</button><button data-value="CNY">¥ CNY</button
-          ><button data-value="USD">$ USD</button>
+
+        <div class="arch-horizon-arc arch-horizon-arc-dark">
+          <svg viewBox="0 0 1400 320" preserveAspectRatio="xMidYMin slice">
+            <defs>
+              <clipPath id="hz-night-clip">
+                <path d="M -40 0 L 1440 0 L 1440 176 Q 700 28 -40 176 Z" />
+              </clipPath>
+              <filter
+                id="hz-night-blur"
+                filterUnits="userSpaceOnUse"
+                x="-60"
+                y="-20"
+                width="1520"
+                height="250"
+              >
+                <feGaussianBlur stdDeviation="10" />
+              </filter>
+              <radialGradient id="hz-night-atmo" cx="50%" cy="18%" r="54%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11" />
+                <stop offset="44%" stop-color="#d4d4d8" stop-opacity="0.035" />
+                <stop offset="100%" stop-color="#030305" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient
+                id="hz-night-sky"
+                gradientUnits="userSpaceOnUse"
+                cx="700"
+                cy="86"
+                r="460"
+              >
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.155" />
+                <stop offset="30%" stop-color="#e4e4e7" stop-opacity="0.068" />
+                <stop offset="65%" stop-color="#a1a1aa" stop-opacity="0.018" />
+                <stop offset="100%" stop-color="#030305" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="hz-night-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="18%" stop-color="#d4d4d8" stop-opacity="0.12" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+                <stop offset="82%" stop-color="#d4d4d8" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient
+                id="hz-night-corona"
+                gradientUnits="userSpaceOnUse"
+                cx="700"
+                cy="102"
+                r="320"
+              >
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46" />
+                <stop offset="38%" stop-color="#e4e4e7" stop-opacity="0.16" />
+                <stop offset="76%" stop-color="#a1a1aa" stop-opacity="0.03" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient
+                id="hz-night-rim"
+                gradientUnits="userSpaceOnUse"
+                cx="700"
+                cy="102"
+                r="270"
+              >
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                <stop offset="36%" stop-color="#f4f4f5" stop-opacity="0.42" />
+                <stop offset="72%" stop-color="#d4d4d8" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g clip-path="url(#hz-night-clip)">
+              <rect width="1400" height="220" fill="url(#hz-night-atmo)" />
+              <rect
+                id="hz-night-sky-rect"
+                width="1400"
+                height="220"
+                fill="url(#hz-night-sky)"
+              />
+              <path
+                id="hz-night-corona-path"
+                d="M -40 176 Q 700 28 1440 176"
+                fill="none"
+                stroke="url(#hz-night-corona)"
+                stroke-width="16"
+                filter="url(#hz-night-blur)"
+              />
+            </g>
+            <path
+              d="M -40 176.5 Q 700 28.5 1440 176.5 L 1440 320 L -40 320 Z"
+              fill="#030305"
+              opacity="0.96"
+            />
+            <path
+              d="M -40 176 Q 700 28 1440 176"
+              fill="none"
+              stroke="url(#hz-night-stroke)"
+              stroke-width="1.2"
+            />
+            <path
+              id="hz-night-rim-path"
+              d="M -40 176 Q 700 28 1440 176"
+              fill="none"
+              stroke="url(#hz-night-rim)"
+              stroke-width="1.5"
+            />
+          </svg>
         </div>
+
+        <div class="arch-horizon-dots" id="hz-dots"></div>
       </div>
-      <div class="flex meta">
-        <span id="count" aria-live="polite">读取目录中…</span
-        ><small class="push">按张价格见输出列 · — 表示未单列</small>
-      </div>
-      <div class="list">
-        <div class="row head">
-          <span>模型 / 单位</span><span class="vendor">厂商</span><span class="num">输入</span
-          ><span class="num">输出</span><span class="num">缓存读</span><i></i>
+
+      <!-- Sticky Top Header -->
+      <header class="arch-header">
+        <div class="arch-header-inner">
+          <div class="arch-brand-group">
+            <a href="./" class="arch-brand">
+              <img src="logo.svg" alt="MoePrices" />
+              <span class="arch-brand-name">MoePrices</span>
+              <span class="arch-brand-badge arch-mono">NewAPI Feed</span>
+            </a>
+
+            <nav class="arch-nav-links" aria-label="主导航">
+              <a href="./" class="arch-nav-link" data-active="true">价格目录</a>
+              <a href="api/cny.json" target="_blank" rel="noopener" class="arch-nav-link arch-mono"
+                >CNY 订阅源 ↗</a
+              >
+              <a href="api/usd.json" target="_blank" rel="noopener" class="arch-nav-link arch-mono"
+                >USD 订阅源 ↗</a
+              >
+              <a href="catalog.json" target="_blank" rel="noopener" class="arch-nav-link arch-mono"
+                >完整目录 ↗</a
+              >
+            </nav>
+          </div>
+
+          <div class="arch-header-actions">
+            <button
+              type="button"
+              id="theme-toggle"
+              class="arch-ctrl-btn arch-icon-btn"
+              aria-label="切换深浅色主题"
+              title="切换深浅色主题"
+            ></button>
+            <a
+              href="https://github.com/L2OI/moeprices"
+              target="_blank"
+              rel="noopener"
+              id="github-link"
+              class="arch-ctrl-btn arch-icon-btn"
+              aria-label="GitHub 仓库"
+              title="GitHub 仓库"
+            ></a>
+            <button type="button" id="subscribe" class="arch-cta-btn">
+              <span>接入 NewAPI</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </div>
-        <div id="rows"></div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="arch-main">
+        <!-- Page Title & Display Unit / Currency Switches -->
+        <div class="page-head">
+          <div class="page-title-wrap">
+            <h1>模型价格目录</h1>
+            <p>
+              原厂公开报价基准 · 原币精确收录 · 实时编译 NewAPI
+              <code class="arch-mono">tiered_expr</code> 阶梯计费表达式
+            </p>
+          </div>
+
+          <div class="page-switches">
+            <div
+              class="arch-l0-inset arch-seg arch-mono"
+              id="unit-scale"
+              role="group"
+              aria-label="Token 展示单位"
+            >
+              <button type="button" data-scale="M" data-active="true">/ 1M</button>
+              <button type="button" data-scale="K" data-active="false">/ 1K</button>
+            </div>
+
+            <div
+              class="arch-l0-inset arch-seg arch-mono"
+              id="money"
+              role="group"
+              aria-label="币种筛选"
+            >
+              <button type="button" data-value="" data-active="true">全部币种</button>
+              <button type="button" data-value="CNY" data-active="false">CNY ¥</button>
+              <button type="button" data-value="USD" data-active="false">USD $</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Hairline 4-Cell KPI Telemetry Bar -->
+        <section class="arch-kpi-grid" aria-label="目录概览指标">
+          <div class="arch-kpi-cell">
+            <div class="arch-kpi-label">
+              <span>覆盖原厂</span>
+              <span class="arch-mono">PROVIDERS</span>
+            </div>
+            <div class="arch-kpi-value arch-tabular" id="kpi-vendors">—</div>
+            <div class="arch-kpi-sub" id="kpi-vendors-sub">正在载入厂商清单…</div>
+          </div>
+
+          <div class="arch-kpi-cell">
+            <div class="arch-kpi-label">
+              <span>收录模型</span>
+              <span class="arch-mono">MODELS</span>
+            </div>
+            <div class="arch-kpi-value arch-tabular" id="kpi-models">—</div>
+            <div class="arch-kpi-sub" id="kpi-models-sub">原厂标准在线基准</div>
+          </div>
+
+          <div class="arch-kpi-cell">
+            <div class="arch-kpi-label">
+              <span>动态阶梯与变体</span>
+              <span class="arch-mono">TIERED RULES</span>
+            </div>
+            <div class="arch-kpi-value arch-tabular" id="kpi-rules">—</div>
+            <div class="arch-kpi-sub" id="kpi-rules-sub">上下文分档 · 峰谷 · 思考变体</div>
+          </div>
+
+          <div class="arch-kpi-cell">
+            <div class="arch-kpi-label">
+              <span>目录版本与最近观测</span>
+              <span class="status-dot" title="每 5 分钟自动校验版本"></span>
+            </div>
+            <div class="arch-kpi-value arch-mono" id="kpi-version">—</div>
+            <div class="arch-kpi-sub arch-tabular" id="kpi-observed">同步目录中…</div>
+          </div>
+        </section>
+
+        <!-- Unified 2-Tier Scalable Filter Deck -->
+        <section class="arch-l1-card filter-deck" aria-label="筛选条件">
+          <div class="filter-row-top">
+            <label class="arch-l0-inset search-box" for="query">
+              <span id="search-ico" aria-hidden="true"></span>
+              <input
+                id="query"
+                type="search"
+                autocomplete="off"
+                placeholder="搜索具体模型、厂商、地域或规则（如 claude、deepseek、qwen、thinking、12h）…"
+                aria-label="搜索模型或厂商"
+              />
+              <button
+                type="button"
+                id="query-clear"
+                class="search-clear"
+                hidden
+                aria-label="清空搜索"
+              >
+                ✕
+              </button>
+              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            </label>
+
+            <div class="quick-filters" id="quick-filters">
+              <button type="button" class="arch-ctrl-btn" data-trait="generation" data-on="false"><span data-ui-ico="image"></span><span>图片生成</span></button>
+              <button type="button" class="arch-ctrl-btn" data-unit="million_tokens" data-on="false">
+                <span data-ui-ico="layers"></span>
+                <span>Token 计费</span>
+              </button>
+              <button type="button" class="arch-ctrl-btn" data-unit="image" data-on="false">
+                <span data-ui-ico="image"></span>
+                <span>按张计费</span>
+              </button>
+              <button type="button" class="arch-ctrl-btn" data-trait="tiered" data-on="false">
+                <span data-ui-ico="sliders"></span>
+                <span>阶梯 / 峰谷</span>
+              </button>
+              <button type="button" class="arch-ctrl-btn" data-trait="variant" data-on="false">
+                <span data-ui-ico="sparkles"></span>
+                <span>思考 / TTL 变体</span>
+              </button>
+              <button type="button" class="arch-ctrl-btn" data-trait="cached" data-on="false">
+                <span data-ui-ico="zap"></span>
+                <span>含缓存价</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row-vendors">
+            <div class="filter-section-head">
+              <span class="filter-section-title">
+                <span>模型原厂</span>
+                <span class="arch-badge arch-mono" id="vendor-summary-badge">12 家</span>
+              </span>
+              <button type="button" id="reset-filters" class="filter-reset-btn" hidden>
+                清除全部筛选
+              </button>
+            </div>
+
+            <div class="vendor-pills" id="vendor-pills" role="group" aria-label="模型原厂"></div>
+          </div>
+        </section>
+
+        <!-- Master-Detail Split Layout -->
+        <section class="arch-split" aria-label="模型列表与规格检视器">
+          <!-- Left L1 Scrollable Model Catalog -->
+          <div class="arch-l1-card catalog-card">
+            <div class="catalog-card-inner">
+              <div class="catalog-toolbar">
+              <div class="catalog-scope">
+                <strong id="scope-title">全部原厂目录</strong>
+                <span>·</span>
+                <span id="count" class="arch-tabular" aria-live="polite">读取目录中…</span>
+              </div>
+
+              <div class="catalog-sort">
+                <label for="sort-select">排序</label>
+                <select id="sort-select" aria-label="排序方式">
+                  <option value="default">原厂默认顺序</option>
+                  <option value="input-asc">输入单价 低 → 高</option>
+                  <option value="input-desc">输入单价 高 → 低</option>
+                  <option value="output-asc">输出单价 低 → 高</option>
+                  <option value="output-desc">输出单价 高 → 低</option>
+                  <option value="name-asc">模型名称 A → Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="catalog-scroll" id="catalog-scroll">
+              <div class="catalog-table">
+                <div class="catalog-cols catalog-head">
+                  <div>模型与计费特征</div>
+                  <div class="col-vendor">原厂 / 地域</div>
+                  <div class="num-cell">
+                    <button type="button" class="sort-col-btn" data-col-sort="input">
+                      <span id="col-in-label">输入 / 1M</span>
+                    </button>
+                  </div>
+                  <div class="num-cell">
+                    <button type="button" class="sort-col-btn" data-col-sort="output">
+                      <span id="col-out-label">输出 / 1M</span>
+                    </button>
+                  </div>
+                  <div class="num-cell">
+                    <button type="button" class="sort-col-btn" data-col-sort="cache">
+                      <span id="col-cache-label">缓存读 / 1M</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="rows"></div>
+              </div>
+            </div>
+
+            <div class="catalog-footer arch-mono" id="pagination-bar">
+              <div class="page-left">
+                <span id="page-range">0–0 / 0</span>
+                <div class="arch-l0-inset arch-seg" id="page-sizes" role="group" aria-label="每页数量">
+                  <button type="button" data-size="20" data-active="false">20/p</button>
+                  <button type="button" data-size="50" data-active="true">50/p</button>
+                  <button type="button" data-size="100" data-active="false">100/p</button>
+                  <button type="button" data-size="0" data-active="false">全部</button>
+                </div>
+              </div>
+
+              <div class="page-right">
+                <span id="page-num">1 / 1</span>
+                <button
+                  type="button"
+                  id="page-prev"
+                  class="arch-ctrl-btn page-nav-btn"
+                  aria-label="上一页"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  id="page-next"
+                  class="arch-ctrl-btn page-nav-btn"
+                  aria-label="下一页"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <!-- Right L2 Model Spec & Expression Inspector -->
+          <aside class="arch-l2-panel inspector-panel" id="inspector" aria-label="模型规格检视器">
+            <div class="empty-state">
+              <span class="arch-provider-ico" id="insp-empty-ico"></span>
+              <h3>模型规格与表达式检视器</h3>
+              <p>从左侧目录选择任意模型，即可检视阶梯价格条件、单次调用费用试算与 NewAPI 计费表达式。</p>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <!-- Architectural Footer -->
+      <footer class="arch-footer">
+        <div class="arch-footer-inner arch-mono">
+          <span id="version">MoePrices · 加载中…</span>
+          <div class="footer-links">
+            <a href="api/cny.json" target="_blank" rel="noopener">api/cny.json</a>
+            <a href="api/usd.json" target="_blank" rel="noopener">api/usd.json</a>
+            <a href="api/images.json" target="_blank" rel="noopener">图片参考价 ↗</a>
+            <a href="catalog.json" download="moeprices-catalog.json">下载完整目录 ↓</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal 1: Subscribe to NewAPI Upstream Ratio Sync -->
+    <dialog id="sub-modal" class="arch-dialog narrow">
+      <div class="dlg-shell">
+        <div class="dlg-head">
+          <div class="dlg-title-wrap">
+            <span class="arch-provider-ico row-model-ico" id="sub-modal-ico"></span>
+            <div>
+              <h2>接入 NewAPI 上游价格同步</h2>
+              <div class="dlg-title-sub">分币种原生表达式订阅 · 识别 tiered_expr 计费模式</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="arch-ctrl-btn arch-icon-btn"
+            data-close-dialog="sub-modal"
+            aria-label="关闭"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="dlg-body" id="sub-modal-body"></div>
       </div>
-    </main>
-    <footer>
-      <span id="version"></span><a class="push" href="catalog.json">下载完整目录 ↓</a>
-    </footer>
-    <dialog id="panel">
-      <div class="flex">
-        <h2 id="title"></h2>
-        <button class="push close" aria-label="关闭">×</button>
-      </div>
-      <div id="content"></div>
-      <div id="notice" role="status"></div>
     </dialog>
-    <script src="app.js"></script>
+
+    <!-- Modal 2: Full Model Detail, Expression Fragment & Raw Catalog JSON -->
+    <dialog id="detail-modal" class="arch-dialog">
+      <div class="dlg-shell">
+        <div class="dlg-head">
+          <div class="dlg-title-wrap">
+            <span class="arch-provider-ico insp-ico" id="detail-modal-ico"></span>
+            <div>
+              <h2 class="arch-mono" id="detail-modal-title"></h2>
+              <div class="dlg-title-sub" id="detail-modal-sub"></div>
+            </div>
+          </div>
+          <div class="dlg-head-right">
+            <div class="arch-l0-inset arch-seg" id="detail-tabs" role="tablist">
+              <button type="button" data-tab="pricing" data-active="true">定价与阶梯</button>
+              <button type="button" data-tab="expr" data-active="false">NewAPI 表达式</button>
+              <button type="button" data-tab="json" data-active="false">JSON 源码</button>
+            </div>
+            <button
+              type="button"
+              class="arch-ctrl-btn arch-icon-btn"
+              data-close-dialog="detail-modal"
+              aria-label="关闭"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="dlg-body" id="detail-modal-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Layer 2 Sonner-style Toast -->
+    <div id="toast" class="arch-toast" role="status" aria-live="polite"></div>
+
+    <script src="icons.v4.js"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>

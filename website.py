@@ -38,7 +38,14 @@ def stage(providers):
             compile_price(row)
             item = {
                 k: row[k]
-                for k in ("base", "unit", "rules", "variant", "requires")
+                for k in (
+                    "base",
+                    "unit",
+                    "rules",
+                    "variant",
+                    "requires",
+                    "image_pricing",
+                )
                 if k in row
             }
             item["notes"] = meta["assumptions"].get(name, [])
@@ -89,12 +96,28 @@ def build(catalog_dir=CAT, output=OUT):
         for name, row in item["models"].items():
             if not name.strip() or name in expressions:
                 raise ValueError("重复或空名称 " + name)
+            if row.get("image_pricing") or row["unit"] == "image":
+                row["capabilities"] = ["image_generation"]
             expressions[name] = compile_price(row)[EXPR]
             row["expression"] = expressions[name]
         catalogs.append(item)
     version = digest(render(catalogs).encode())[:16]
     shutil.copytree(ROOT / "site", output, dirs_exist_ok=True)
     write(output / "catalog.json", dict(version=version, providers=catalogs))
+    images = {
+        name: dict(
+            currency=item["currency"],
+            source=item["source"],
+            **row.get(
+                "image_pricing",
+                {"kind": "fixed", "prices": {"standard": row["base"].get("image")}},
+            ),
+        )
+        for item in catalogs
+        for name, row in item["models"].items()
+        if "image_generation" in row.get("capabilities", [])
+    }
+    write(output / "api" / "images.json", dict(version=version, images=images))
     for currency, exprs in feeds.items():
         write(
             output / "api" / f"{currency.lower()}.json",

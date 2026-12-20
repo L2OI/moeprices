@@ -234,7 +234,9 @@ if __name__ == "__main__":
     source.add_argument("--due", action="store_true")
     auto.add_argument("--snapshot", type=Path)
     auto.add_argument("--profile", choices=["newapi", "strict"], default="newapi")
-    calc = cmds.add_parser("calc", help="默认按厂商最低输出图单价等比定价，仅读本地观察")
+    calc = cmds.add_parser(
+        "calc", help="默认按厂商最低输出图单价等比定价，仅读本地观察"
+    )
     calc.add_argument("provider")
     calc.add_argument("price", help="最低售价，默认每张输出图")
     calc.add_argument("--anchor", help="手动指定基准模型，默认取最低正单价")
@@ -244,6 +246,14 @@ if __name__ == "__main__":
     )
     calc.set_defaults(profile="newapi")
     for command in (auto, calc):
+        command.add_argument(
+            "--quality",
+            choices=["low", "medium", "high", "xhigh", "max"],
+            default="medium",
+        )
+        command.add_argument(
+            "--resolution", choices=["0.5K", "1K", "2K", "4K", "8K"], default="1K"
+        )
         command.add_argument("--only", choices=["token", "image", "request"])
         command.add_argument(
             "--qwen-cache", choices=["implicit", "explicit", "off"], default="implicit"

@@ -1,7 +1,7 @@
 {
   "currency": "USD",
   "evidence": {
-    "observed_at": "2026-12-20T16:17:50+00:00",
+    "observed_at": "2026-12-20T17:44:26+00:00",
     "sha256": "989a130e835d578177551c3cad14b97d1294fa60763c2d98fb02d67d06ddac86",
     "source": "openai-global",
     "url": "https://developers.openai.com/api/docs/pricing.md"
@@ -845,6 +845,177 @@
           "unit": "million_tokens"
         }
       ]
+    },
+    "gpt-image-2": {
+      "base": {
+        "cache_read": "1.25",
+        "image_cache_read": "2.00",
+        "image_input": "8.00",
+        "image_output": "30.00",
+        "input": "5.00"
+      },
+      "image_pricing": {
+        "kind": "official_estimate",
+        "prices": {
+          "high": "0.21072",
+          "low": "0.00588",
+          "medium": "0.05268"
+        },
+        "size": "1024x1024",
+        "tokens": {
+          "high": 7024,
+          "low": 196,
+          "medium": 1756
+        },
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      },
+      "notes": [
+        "原厂仅列图片输出，无文本输出报价",
+        "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gpt-image-2.5-flare": {
+      "base": {
+        "cache_read": "1.25",
+        "image_cache_read": "2.00",
+        "image_input": "8.00",
+        "image_output": "30.00",
+        "input": "5.00"
+      },
+      "image_pricing": {
+        "kind": "official_estimate",
+        "prices": {
+          "high": "0.05268",
+          "low": "0.00588",
+          "max": "0.21072",
+          "medium": "0.01317",
+          "xhigh": "0.09366"
+        },
+        "size": "1024x1024",
+        "tokens": {
+          "high": 1756,
+          "low": 196,
+          "max": 7024,
+          "medium": 439,
+          "xhigh": 3122
+        },
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      },
+      "notes": [
+        "原厂仅列图片输出，无文本输出报价",
+        "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gpt-image-2.5-sunburst": {
+      "base": {
+        "cache_read": "1.25",
+        "image_cache_read": "2.00",
+        "image_input": "8.00",
+        "image_output": "30.00",
+        "input": "5.00"
+      },
+      "image_pricing": {
+        "kind": "official_estimate",
+        "prices": {
+          "high": "0.05268",
+          "low": "0.00588",
+          "max": "0.21072",
+          "medium": "0.01317",
+          "xhigh": "0.09366"
+        },
+        "size": "1024x1024",
+        "tokens": {
+          "high": 1756,
+          "low": 196,
+          "max": 7024,
+          "medium": 439,
+          "xhigh": 3122
+        },
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      },
+      "notes": [
+        "原厂仅列图片输出，无文本输出报价",
+        "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gpt-image-2.6-flare": {
+      "base": {
+        "cache_read": "1.25",
+        "image_cache_read": "2.00",
+        "image_input": "8.00",
+        "image_output": "30.00",
+        "input": "5.00"
+      },
+      "image_pricing": {
+        "kind": "official_estimate",
+        "prices": {
+          "high": "0.05268",
+          "low": "0.02472",
+          "max": "0.21072",
+          "medium": "0.04347",
+          "xhigh": "0.09366"
+        },
+        "size": "1024x1024",
+        "tokens": {
+          "high": 1756,
+          "low": 824,
+          "max": 7024,
+          "medium": 1449,
+          "xhigh": 3122
+        },
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      },
+      "notes": [
+        "原厂仅列图片输出，无文本输出报价",
+        "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gpt-image-2.6-sunburst": {
+      "base": {
+        "cache_read": "1.25",
+        "image_cache_read": "2.00",
+        "image_input": "8.00",
+        "image_output": "30.00",
+        "input": "5.00"
+      },
+      "image_pricing": {
+        "kind": "official_estimate",
+        "prices": {
+          "high": "0.05268",
+          "low": "0.02472",
+          "max": "0.21072",
+          "medium": "0.04347",
+          "xhigh": "0.09366"
+        },
+        "size": "1024x1024",
+        "tokens": {
+          "high": 1756,
+          "low": 824,
+          "max": 7024,
+          "medium": 1449,
+          "xhigh": 3122
+        },
+        "url": "https://developers.openai.com/api/docs/guides/image-generation"
+      },
+      "notes": [
+        "原厂仅列图片输出，无文本输出报价",
+        "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
     }
   },
   "region": "global",

@@ -36,7 +36,11 @@ def leaf(unit, rates, label):
     if unit in ("image", "request") and set(rates) == {unit}:
         suffix = " * image_count" if unit == "image" else ""
         return f'tier("{label}", fixed({amount(rates[unit])}))' + suffix
-    if unit != "million_tokens" or not {"input", "output"} <= rates.keys():
+    if (
+        unit != "million_tokens"
+        or "input" not in rates
+        or not ({"output", "image_output"} & rates.keys())
+    ):
         raise ValueError("不支持的单位或输入输出不全")
     unknown = rates.keys() - TOKENS.keys()
     if unknown:

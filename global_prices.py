@@ -1,6 +1,7 @@
 """Standard paid USD prices from first-party Markdown documents."""
 
 import re
+import image_prices
 from html import unescape
 
 
@@ -43,6 +44,7 @@ def issue(raw, exc):
 
 
 def openai(text):
+    yield from image_prices.gpt_rows(text, tables, usd, tariff)
     standard = text.split("### Standard pricing data", 1)[1]
     standard = re.split(r"(?m)^### |^<a id=|^Fast\s*$", standard, 1)[0]
     limit = re.search(r"up to ([\d,]+) input tokens", text)
@@ -229,6 +231,9 @@ def gemini(text):
                 ]
             )
         try:
+            if name.endswith("-image") or name.startswith("gemini-nano-banana"):
+                yield name, image_prices.gemini_row(name, section, grid, tariff)
+                continue
             paid = next(
                 i
                 for i, h in enumerate(grid[0])

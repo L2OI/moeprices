@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MoePrices logo">
+  <circle cx="512" cy="512" r="500" fill="#09090b"/>
+  <circle cx="512" cy="512" r="500" fill="none" stroke="#ffffff" stroke-width="16" stroke-opacity="0.22"/>
+  <g transform="translate(512 512) rotate(10) scale(1.28) translate(-512 -512)" fill="#fafafa">
+    <rect x="286" y="493" width="170" height="38" rx="19"/>
+    <rect x="568" y="493" width="170" height="38" rx="19"/>
+    <circle cx="230" cy="512" r="50"/>
+    <circle cx="512" cy="512" r="50"/>
+    <circle cx="794" cy="512" r="50"/>
+  </g>
+</svg>

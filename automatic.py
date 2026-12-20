@@ -248,6 +248,33 @@ def projected_rows(args, providers, errors):
                     row = projection.openai(records, args, notes)
                 else:
                     row = normalize(provider, name, records)
+                if row.get("image_pricing"):
+                    reference = row["image_pricing"]
+                    if provider == "openai":
+                        notes.add(
+                            "图片缓存优惠仅在适用接口生效，按张估算不含输入及流式预览图"
+                        )
+                    if args.only == "image":
+                        spec = args.quality if provider == "openai" else args.resolution
+                        if spec not in reference["prices"]:
+                            raise projection.Skip("无此规格的官网参考价 " + spec)
+                        notes.add(
+                            "仅按输出张数定价，限定 "
+                            + reference.get("size", "")
+                            + " "
+                            + spec
+                            + "，非原厂整次费用"
+                        )
+                        row = dict(
+                            model_name=name,
+                            currency=row["currency"],
+                            unit="image",
+                            requires=[],
+                            base={"image": reference["prices"][spec]},
+                            rules=[],
+                        )
+                    elif provider == "openai":
+                        notes.add("原厂仅列图片输出，无文本输出报价")
                 if (
                     args.only
                     and row["unit"]
@@ -289,8 +316,15 @@ def projected_rows(args, providers, errors):
         review=review,
         profile=args.profile,
         options={
-            k: getattr(args, k)
-            for k in ("openai_write", "qwen_cache", "thinking", "glm_k")
+            k: getattr(args, k, None)
+            for k in (
+                "openai_write",
+                "qwen_cache",
+                "thinking",
+                "glm_k",
+                "quality",
+                "resolution",
+            )
         }
         if compatible
         else {},

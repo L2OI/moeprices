@@ -1,12 +1,29 @@
 {
   "currency": "USD",
   "evidence": {
-    "observed_at": "2026-12-20T16:18:54+00:00",
+    "observed_at": "2026-12-20T17:44:15+00:00",
     "sha256": "c0866e9257fed36f8dbc1bfbaaefbd4a81c46d0194304b92fe1843b653d5dde8",
     "source": "gemini-global",
     "url": "https://aistudio.google.com/docs/pricing.md"
   },
   "models": {
+    "gemini-2.5-flash-image": {
+      "base": {
+        "image_output": "30",
+        "input": "0.30",
+        "output": "2.50"
+      },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "1K": "0.039"
+        }
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
     "gemini-2.5-flash-lite": {
       "base": {
         "audio_input": "0.30",
@@ -69,6 +86,14 @@
         "input": "2.00",
         "output": "12.00"
       },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "1K": "0.134",
+          "2K": "0.134",
+          "4K": "0.24"
+        }
+      },
       "notes": [],
       "requires": [],
       "rules": [],
@@ -79,6 +104,15 @@
         "image_output": "60.00",
         "input": "0.50",
         "output": "3"
+      },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "0.5K": "0.045",
+          "1K": "0.067",
+          "2K": "0.101",
+          "4K": "0.151"
+        }
       },
       "notes": [],
       "requires": [],
@@ -105,6 +139,12 @@
         "image_output": "30.00",
         "input": "0.25",
         "output": "1.50"
+      },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "1K": "0.0336"
+        }
       },
       "notes": [],
       "requires": [],
@@ -268,6 +308,14 @@
         "input": "1.50",
         "output": "7.50"
       },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "1K": "0.0336",
+          "2K": "0.0504",
+          "4K": "0.113"
+        }
+      },
       "notes": [],
       "requires": [],
       "rules": [],
@@ -278,6 +326,15 @@
         "image_output": "30.00",
         "input": "1.50",
         "output": "7.50"
+      },
+      "image_pricing": {
+        "kind": "official_equivalent",
+        "prices": {
+          "1K": "0.0336",
+          "2K": "0.0504",
+          "4K": "0.113",
+          "8K": "0.3402"
+        }
       },
       "notes": [],
       "requires": [],

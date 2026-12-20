@@ -265,9 +265,22 @@ def sync(providers, due, *, report_errors=False):
                         hours=SOURCES[name]["interval_hours"]
                     ):
                         continue
+                if provider in ("openai", "kimi", "qwen", "zhipu", "seedream", "mimo"):
+                    if not browser:
+                        from playwright.sync_api import sync_playwright
+
+                        driver = driver or sync_playwright().start()
+                        proxy = os.getenv("MOEPRICES_PROXY", "http://127.0.0.1:10808")
+                        browser = driver.chromium.launch(
+                            proxy={"server": proxy} if proxy else None
+                        )
                 if provider in global_prices.PARSERS:
                     raw = download(name)
                     rows = global_prices.parse(provider, raw)
+                    if provider == "openai":
+                        from image_prices import gpt_estimates
+
+                        gpt_estimates(browser, rows)
                 elif provider == "deepseek":
                     raw = download(name)
                     rows = {m["model"]: m for m in deepseek.parse(raw)}
@@ -278,14 +291,6 @@ def sync(providers, due, *, report_errors=False):
                     raw = download(name)
                     rows = extract(provider, markdown(raw))
                 else:
-                    if not browser:
-                        from playwright.sync_api import sync_playwright
-
-                        driver = driver or sync_playwright().start()
-                        proxy = os.getenv("MOEPRICES_PROXY", "http://127.0.0.1:10808")
-                        browser = driver.chromium.launch(
-                            proxy={"server": proxy} if proxy else None
-                        )
                     raw, tables = rendered(browser, name)
                     rows = extract(provider, tables)
                 cache = download(name, "cache_url") if provider == "qwen" else None

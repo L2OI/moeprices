@@ -58,10 +58,11 @@ def calculate(args):
     options = {
         n: Decimal(r["base"][basis])
         for n, r in eligible.items()
-        if Decimal(r["base"][basis]) > 0
+        if basis in r["base"] and Decimal(r["base"][basis]) > 0
     }
     if not options:
         raise ValueError("找不到正数基准价")
+    eligible = {n: r for n, r in eligible.items() if basis in r["base"]}
     anchor = args.anchor or min(options, key=lambda n: (options[n], n))
     if anchor not in options:
         raise ValueError("基准型号不在可用正价列表中，请填写完整型号")
@@ -131,7 +132,7 @@ def calculate(args):
             info["relative_price"],
             base[basis],
             *(
-                [base["input"], base["output"], base.get("cache_read", "-")]
+                [base["input"], base.get("output", "-"), base.get("cache_read", "-")]
                 if args.only == "token"
                 else []
             ),

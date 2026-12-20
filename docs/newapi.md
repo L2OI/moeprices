@@ -73,3 +73,14 @@ if ($LASTEXITCODE -eq 0) {
 ```
 
 只有 `patch` 对象对应 `PATCH /api/option/model_pricing` 的 JSON 请求体。保留现有 configured 和 expected_version，相同配置跳过，缺少目标或存在待复核项时不生成 patch。新建模型应先在网关确认目标。版本冲突后重新读取快照并审核差异。脚本只打印，不发送请求，不修改采购成本、分组倍率或正式价格。生成结果仍需在目标版本的表达式编辑器验证。
+
+## GPT Image 与 Gemini 生图价格
+
+`sync openai gemini` 采集标准档。OpenAI 使用原厂图像生成指南的交互估算器，固定 1024×1024，按系列切换画质并核对输出 Token。Gemini 从标准付费栏和脚注取各分辨率等效价。`image_pricing.prices` 是每张输出的原币参考价，不含输入、预览图或文字输出。`api/images.json` 汇集固定张价和估价，仅供查询。标准 NewAPI 订阅保留原生 Token 费率，GPT Image 需要渠道上报图片 Token 明细。
+
+```powershell
+.venv/Scripts/python moeprices.py calc openai 0.01 --currency CNY --quality medium
+.venv/Scripts/python moeprices.py calc gemini 0.01 --currency CNY --resolution 1K
+```
+
+默认 medium、1K。GPT 可选 low、medium、high、xhigh、max，Gemini 可选 0.5K、1K、2K、4K、8K。无对应档的型号跳过。`auto --only image` 和 `calc` 生成所选单档固定售价，仅用于已限定相同画质或尺寸的渠道，表达式本身不限制请求规格。重复计算会覆盖同厂商、单位、币种的本地售价文件。

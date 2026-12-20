@@ -1,6 +1,6 @@
 # 十二家原厂价格监测
 
-仅在获准采集后运行。Python 3.11+，DeepSeek、腾讯混元和 MiniMax 仅需标准库。海外四家也只用标准库。国内另外五家共用一个无头 Chromium，分别开页读取可见表格。旧虚拟环境如无 pip，先执行第一行。
+仅在获准采集后运行。Python 3.11+，DeepSeek、腾讯混元和 MiniMax 仅需标准库。OpenAI 图片估算需要 Playwright，其他海外来源只用标准库。OpenAI 和国内另外五家共用一个无头 Chromium，分别开页读取可见表格。旧虚拟环境如无 pip，先执行第一行。
 
 ```powershell
 .venv/Scripts/python -m ensurepip
