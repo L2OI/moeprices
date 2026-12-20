@@ -1,0 +1,20 @@
+[
+  {
+    "model_name": "demo-text",
+    "currency": "CNY",
+    "unit": "million_tokens",
+    "base": {"input":"1", "output":"4", "cache_read":"0.02"},
+    "rules": [
+      {"when":{"context":{"gt":128000}},"replace":{"input":"2","output":"8"}}
+    ],
+    "requires": []
+  },
+  {
+    "model_name": "demo-image",
+    "currency": "CNY",
+    "unit": "image",
+    "base": {"image":"0.2"},
+    "rules": [{"when":{"resolution":"4K"},"replace":{"image":"0.5"}}],
+    "requires": []
+  }
+]

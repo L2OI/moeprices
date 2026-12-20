@@ -1,0 +1,19 @@
+{
+  "notice": "演示片段，不代表任何真实厂商价格，不参与构建",
+  "context": {
+    "unit": "million_tokens",
+    "base": {"input":"1", "output":"4", "cache_read":"0.1", "cache_write_30m":"1.25", "cache_write_12h":"2"},
+    "rules": [
+      {"when":{"context":{"gt":128000,"lte":256000}},"replace":{"input":"2","output":"6"}},
+      {"when":{"context":{"gt":256000}},"replace":{"input":"3","output":"9"}}
+    ]
+  },
+  "image": {
+    "unit":"image", "base":{"image":"0.2"},
+    "rules":[{"when":{"resolution":"4K"},"replace":{"image":"0.5"}}]
+  },
+  "service": {
+    "unit":"million_tokens", "base":{"input":"2","output":"8"},
+    "rules":[{"when":{"service_tier":"priority","batch":false},"replace":{"input":"4","output":"16"}}, {"when":{"batch":true,"service_tier":"standard"},"replace":{"input":"1","output":"4"}}]
+  }
+}
