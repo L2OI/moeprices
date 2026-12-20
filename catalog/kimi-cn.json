@@ -1,0 +1,85 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:36+00:00",
+    "sha256": "fbd7d9aef74d67110b80efe16b470f1295f77d45e6724deae1f18aff2469ce40",
+    "source": "kimi-cn",
+    "url": "https://platform.kimi.com/docs/pricing/chat"
+  },
+  "models": {
+    "kimi-k2.6": {
+      "base": {
+        "cache_read": "1.10",
+        "input": "6.50",
+        "output": "27.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "kimi-k2.7-code": {
+      "base": {
+        "cache_read": "1.30",
+        "input": "6.50",
+        "output": "27.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "kimi-k2.7-code-highspeed": {
+      "base": {
+        "cache_read": "2.60",
+        "input": "13.00",
+        "output": "54.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "kimi-k3": {
+      "base": {
+        "cache_read": "2.00",
+        "cache_write_1h": "40.00",
+        "cache_write_5m": "20.00",
+        "input": "20.00",
+        "output": "100.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "kimi-k3.1-pro": {
+      "base": {
+        "cache_read": "1.30",
+        "cache_write_1h": "26.00",
+        "cache_write_5m": "13.00",
+        "input": "13.00",
+        "output": "68.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "kimi-k3.1-pro-highspeed": {
+      "base": {
+        "cache_read": "1.30",
+        "cache_write_1h": "52.00",
+        "cache_write_5m": "26.00",
+        "input": "26.00",
+        "output": "136.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "kimi-cn"
+}

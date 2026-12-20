@@ -1,0 +1,95 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:32+00:00",
+    "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+    "source": "deepseek-cn",
+    "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+  },
+  "models": {
+    "deepseek-v4-pro-0813": {
+      "base": {
+        "cache_read": "0.15",
+        "input": "4.5",
+        "output": "13.5"
+      },
+      "notes": [
+        "仅按北京时间工作日峰谷，忽略中国法定节假日"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.30",
+            "input": "9.0",
+            "output": "27.0"
+          },
+          "when": {
+            "timezone": "Asia/Shanghai",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "windows": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ]
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "deepseek-v4.1-flash-1214": {
+      "base": {
+        "cache_read": "0.02",
+        "input": "1",
+        "output": "4"
+      },
+      "notes": [
+        "仅按北京时间工作日峰谷，忽略中国法定节假日"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.04",
+            "input": "2",
+            "output": "8"
+          },
+          "when": {
+            "timezone": "Asia/Shanghai",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "windows": [
+              [
+                "09:00",
+                "12:00"
+              ],
+              [
+                "14:00",
+                "18:00"
+              ]
+            ]
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "deepseek-cn"
+}

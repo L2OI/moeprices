@@ -1,0 +1,31 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:49+00:00",
+    "sha256": "03adec794875a4de6d7ff13ecc5a6b2f5a90dd954ae9291d98227644240a3dbf",
+    "source": "seedream-cn",
+    "url": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+  },
+  "models": {
+    "Doubao-Seedream-4.0": {
+      "base": {
+        "image": "0.20"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "Doubao-Seedream-5.0-flash": {
+      "base": {
+        "image": "0.12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    }
+  },
+  "region": "CN",
+  "source": "seedream-cn"
+}

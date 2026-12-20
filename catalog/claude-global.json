@@ -1,0 +1,223 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:50+00:00",
+    "sha256": "6a0af8753acf19844612b1de8a4594c15db72301e46071c5ddb196ab93c4e99f",
+    "source": "claude-global",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+  },
+  "models": {
+    "claude-fable-5": {
+      "base": {
+        "cache_read": "1",
+        "cache_write_1h": "20",
+        "cache_write_5m": "12.50",
+        "input": "10",
+        "output": "50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-fable-5-1": {
+      "base": {
+        "cache_read": "0.25",
+        "cache_write_1h": "20",
+        "cache_write_5m": "12.50",
+        "input": "10",
+        "output": "50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-fable-5-2": {
+      "base": {
+        "cache_read": "0.20",
+        "cache_write_1h": "16",
+        "cache_write_5m": "10",
+        "input": "8",
+        "output": "40"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-haiku-5-5": {
+      "base": {
+        "cache_read": "0.01",
+        "cache_write_1h": "0.20",
+        "cache_write_5m": "0.125",
+        "input": "0.10",
+        "output": "0.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.05",
+            "cache_write_1h": "1",
+            "cache_write_5m": "0.625",
+            "input": "0.50",
+            "output": "2.50"
+          },
+          "when": {
+            "context": {
+              "gt": 100000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "claude-mythos-5": {
+      "base": {
+        "cache_read": "1",
+        "cache_write_1h": "20",
+        "cache_write_5m": "12.50",
+        "input": "10",
+        "output": "50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-mythos-5-1": {
+      "base": {
+        "cache_read": "0.25",
+        "cache_write_1h": "20",
+        "cache_write_5m": "12.50",
+        "input": "10",
+        "output": "50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-mythos-5-2": {
+      "base": {
+        "cache_read": "0.20",
+        "cache_write_1h": "16",
+        "cache_write_5m": "10",
+        "input": "8",
+        "output": "40"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-opus-4-6": {
+      "base": {
+        "cache_read": "0.50",
+        "cache_write_1h": "10",
+        "cache_write_5m": "6.25",
+        "input": "5",
+        "output": "25"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-opus-4-7": {
+      "base": {
+        "cache_read": "0.50",
+        "cache_write_1h": "10",
+        "cache_write_5m": "6.25",
+        "input": "5",
+        "output": "25"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-opus-4-8": {
+      "base": {
+        "cache_read": "0.50",
+        "cache_write_1h": "10",
+        "cache_write_5m": "6.25",
+        "input": "5",
+        "output": "25"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-opus-5": {
+      "base": {
+        "cache_read": "0.50",
+        "cache_write_1h": "10",
+        "cache_write_5m": "6.25",
+        "input": "5",
+        "output": "25"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-opus-5-5": {
+      "base": {
+        "cache_read": "0.20",
+        "cache_write_1h": "8",
+        "cache_write_5m": "5",
+        "input": "4",
+        "output": "20"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-sonnet-4-6": {
+      "base": {
+        "cache_read": "0.30",
+        "cache_write_1h": "6",
+        "cache_write_5m": "3.75",
+        "input": "3",
+        "output": "15"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-sonnet-5": {
+      "base": {
+        "cache_read": "0.20",
+        "cache_write_1h": "4",
+        "cache_write_5m": "2.50",
+        "input": "2",
+        "output": "10"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-sonnet-5-5": {
+      "base": {
+        "cache_read": "0.10",
+        "cache_write_1h": "4",
+        "cache_write_5m": "2.50",
+        "input": "2",
+        "output": "10"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "global",
+  "source": "claude-global"
+}

@@ -1,0 +1,138 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:33+00:00",
+    "sha256": "f0662cbfa124adee1da9f3151cf3ec073383df162787b7217bdffd9976962394",
+    "source": "tencent-cn",
+    "url": "https://cloud.tencent.com/document/product/1823/130055"
+  },
+  "models": {
+    "hunyuan-role-latest": {
+      "base": {
+        "input": "2.4",
+        "output": "9.6"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt2-lite": {
+      "base": {
+        "input": "0.3",
+        "output": "1.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt2-plus": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt2-pro": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt3-lite": {
+      "base": {
+        "input": "0.3",
+        "output": "1.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt3-plus": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-mt3-pro": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy-role": {
+      "base": {
+        "input": "2.4",
+        "output": "9.6"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy3": {
+      "base": {
+        "cache_read": "0.25",
+        "input": "1",
+        "output": "4"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy4": {
+      "base": {
+        "cache_read": "0.3",
+        "input": "6",
+        "output": "18"
+      },
+      "notes": [],
+      "promotion": "注意： 1. Hy4 限时折扣说明： 自模型发布之日起至 2026 年 12 月 31 日 23:59:59（北京时间），Hy4 模型调用费用按目录价格的 50% 结算。折扣仅适用于上述期间内实际产生的用量；期间届满后，该模型费用恢复按目录价格结算。 2. ",
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy4-flash": {
+      "base": {
+        "cache_read": "0.02",
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "hy4-preview": {
+      "base": {
+        "cache_read": "0.3",
+        "input": "6",
+        "output": "18"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "cn-guangzhou",
+  "source": "tencent-cn"
+}

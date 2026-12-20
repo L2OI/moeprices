@@ -1,0 +1,316 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-20T16:18:54+00:00",
+    "sha256": "c0866e9257fed36f8dbc1bfbaaefbd4a81c46d0194304b92fe1843b653d5dde8",
+    "source": "gemini-global",
+    "url": "https://aistudio.google.com/docs/pricing.md"
+  },
+  "models": {
+    "gemini-2.5-flash-lite": {
+      "base": {
+        "audio_input": "0.30",
+        "cache_read": "0.01",
+        "input": "0.10",
+        "output": "0.40"
+      },
+      "notes": [
+        "不支持音频缓存差价，仅适用无音频缓存请求",
+        "存储按小时另计，未导出"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-2.5-flash-preview-tts": {
+      "base": {
+        "audio_output": "10.00",
+        "input": "0.50",
+        "output": "10.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-2.5-pro-preview-tts": {
+      "base": {
+        "audio_output": "20.00",
+        "input": "1.00",
+        "output": "20.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3-flash-preview": {
+      "base": {
+        "audio_input": "1.00",
+        "cache_read": "0.05",
+        "input": "0.50",
+        "output": "3.00"
+      },
+      "notes": [
+        "不支持音频缓存差价，仅适用无音频缓存请求",
+        "存储按小时另计，未导出"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3-pro-image": {
+      "base": {
+        "image_output": "120.00",
+        "input": "2.00",
+        "output": "12.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.1-flash-image": {
+      "base": {
+        "image_output": "60.00",
+        "input": "0.50",
+        "output": "3"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.1-flash-lite": {
+      "base": {
+        "audio_input": "0.50",
+        "cache_read": "0.025",
+        "input": "0.25",
+        "output": "1.50"
+      },
+      "notes": [
+        "不支持音频缓存差价，仅适用无音频缓存请求",
+        "存储按小时另计，未导出"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.1-flash-lite-image": {
+      "base": {
+        "image_output": "30.00",
+        "input": "0.25",
+        "output": "1.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.1-flash-tts-preview": {
+      "base": {
+        "audio_output": "20.00",
+        "input": "1.00",
+        "output": "20.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.1-pro-preview": {
+      "base": {
+        "cache_read": "0.20",
+        "input": "2.00",
+        "output": "12.00"
+      },
+      "excluded_services": {
+        "storage": "$4.50 / 1,000,000 tokens per hour (storage price)"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.40",
+            "input": "4.00",
+            "output": "18.00"
+          },
+          "when": {
+            "context": {
+              "gt": 200000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "gemini-3.5-flash-lite": {
+      "base": {
+        "cache_read": "0.03",
+        "input": "0.30",
+        "output": "2.50"
+      },
+      "notes": [
+        "存储按小时另计，未导出"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.5-live-translate-preview": {
+      "base": {
+        "audio_input": "3.50",
+        "audio_output": "21.00",
+        "input": "3.50",
+        "output": "21.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.5-transcribe": {
+      "base": {
+        "audio_input": "2.00",
+        "input": "2.00",
+        "output": "12.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-3.5-transcribe-live": {
+      "base": {
+        "audio_input": "3.50",
+        "input": "3.50",
+        "output": "21.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-4-carbon": {
+      "base": {
+        "cache_read": "0.20",
+        "input": "4.00",
+        "output": "20.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-4-hydrogen": {
+      "base": {
+        "cache_read": "0.075",
+        "input": "1.50",
+        "output": "7.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-4-live-translate": {
+      "base": {
+        "audio_input": "3.50",
+        "audio_output": "21.00",
+        "input": "3.50",
+        "output": "21.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-4-neon": {
+      "base": {
+        "cache_read": "0.15",
+        "input": "3.00",
+        "output": "15.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-helium": {
+      "base": {
+        "cache_read": "0.075",
+        "input": "1.50",
+        "output": "7.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-nano-banana-2.1": {
+      "base": {
+        "image_output": "30.00",
+        "input": "1.50",
+        "output": "7.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-nano-banana-3": {
+      "base": {
+        "image_output": "30.00",
+        "input": "1.50",
+        "output": "7.50"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-transcribe-1": {
+      "base": {
+        "audio_input": "1.25",
+        "input": "1.25",
+        "output": "7.50"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "gemini-transcribe-live-1": {
+      "base": {
+        "audio_input": "2.50",
+        "input": "2.50",
+        "output": "15.00"
+      },
+      "notes": [
+        "纯音频方向按同一 Token 单价兜底"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "global",
+  "source": "gemini-global"
+}

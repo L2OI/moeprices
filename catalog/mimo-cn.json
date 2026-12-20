@@ -1,0 +1,46 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:38+00:00",
+    "sha256": "baa915d09cefdb3c87bc6edc7c177b1d8b17ad69178bc8910269d3a04a34cd19",
+    "source": "mimo-cn",
+    "url": "https://mimo.mi.com/docs/zh-CN/price"
+  },
+  "models": {
+    "mimo-v2.6-flash": {
+      "base": {
+        "cache_read": "0.02",
+        "input": "1.00",
+        "output": "2.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "mimo-v2.6-pro": {
+      "base": {
+        "cache_read": "0.025",
+        "input": "3.00",
+        "output": "6.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "mimo-v2.6-pro-ultraspeed": {
+      "base": {
+        "cache_read": "0.25",
+        "input": "30.00",
+        "output": "60.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "mimo-cn"
+}

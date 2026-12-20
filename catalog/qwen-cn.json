@@ -1,0 +1,1431 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "cache": {
+      "observed_at": "2026-12-20T16:29:57+00:00",
+      "sha256": "db864557729926517587ff1d9ae6916015ec9457ac278faf7483209066570468",
+      "source": "qwen-cn",
+      "url": "https://help.aliyun.com/zh/model-studio/context-cache"
+    },
+    "observed_at": "2026-12-20T16:29:57+00:00",
+    "sha256": "ee59f5918f9b5a6fe1db473553f344494f539690522e260cb406091468b34e3a",
+    "source": "qwen-cn",
+    "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+  },
+  "models": {
+    "qwen-audio-3.0-realtime-flash": {
+      "base": {
+        "audio_input": "6",
+        "audio_output": "12",
+        "input": "1.5",
+        "output": "4.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.0-realtime-plus": {
+      "base": {
+        "audio_input": "40",
+        "audio_output": "150",
+        "input": "5",
+        "output": "40"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-asr-flash-message": {
+      "base": {
+        "input": "6",
+        "output": "4.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-realtime-flash": {
+      "base": {
+        "audio_input": "6",
+        "audio_output": "12",
+        "input": "1.5",
+        "output": "4.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-realtime-plus": {
+      "base": {
+        "audio_input": "40",
+        "audio_output": "150",
+        "input": "5",
+        "output": "40"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-tts-flash": {
+      "base": {
+        "input": "1.5",
+        "output": "12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-tts-next": {
+      "base": {
+        "input": "6",
+        "output": "12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-audio-3.1-understanding": {
+      "base": {
+        "input": "6",
+        "output": "2.7"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-doc-turbo": {
+      "base": {
+        "cache_read": "0.12",
+        "input": "0.6",
+        "output": "1"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-flash": {
+      "base": {
+        "cache_read": "0.030",
+        "input": "0.15",
+        "output": "1.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.12",
+            "input": "0.6",
+            "output": "6"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.24",
+            "input": "1.2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen-flash-2025-07-28": {
+      "base": {
+        "input": "0.15",
+        "output": "1.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "0.6",
+            "output": "6"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "1.2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen-flash-character": {
+      "base": {
+        "cache_read": "0.050",
+        "input": "0.25",
+        "output": "1.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-flash-character-2026-02-26": {
+      "base": {
+        "cache_read": "0.036",
+        "input": "0.18",
+        "output": "1.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-long": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-mt-flash": {
+      "base": {
+        "input": "0.7",
+        "output": "1.95"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-mt-lite": {
+      "base": {
+        "input": "0.6",
+        "output": "1.6"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-mt-plus": {
+      "base": {
+        "input": "1.8",
+        "output": "5.4"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-plus": {
+      "base": {
+        "cache_read": "0.16",
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [
+        "按 enable_thinking 布尔值分档，缺省非思考"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.48",
+            "input": "2.4",
+            "output": "20"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.96",
+            "input": "4.8",
+            "output": "48"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens",
+      "variant": [
+        "enable_thinking",
+        true,
+        {
+          "base": {
+            "cache_read": "0.16",
+            "input": "0.8",
+            "output": "8"
+          },
+          "currency": "CNY",
+          "model_name": "qwen-plus",
+          "requires": [],
+          "rules": [
+            {
+              "replace": {
+                "cache_read": "0.48",
+                "input": "2.4",
+                "output": "24"
+              },
+              "when": {
+                "context": {
+                  "gt": 128000,
+                  "lte": 256000
+                }
+              }
+            },
+            {
+              "replace": {
+                "cache_read": "0.96",
+                "input": "4.8",
+                "output": "64"
+              },
+              "when": {
+                "context": {
+                  "gt": 256000
+                }
+              }
+            }
+          ],
+          "unit": "million_tokens"
+        }
+      ]
+    },
+    "qwen-plus-2025-04-28": {
+      "base": {
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [
+        "按 enable_thinking 布尔值分档，缺省非思考"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens",
+      "variant": [
+        "enable_thinking",
+        true,
+        {
+          "base": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "currency": "CNY",
+          "model_name": "qwen-plus-2025-04-28",
+          "requires": [],
+          "rules": [],
+          "unit": "million_tokens"
+        }
+      ]
+    },
+    "qwen-plus-2025-07-14": {
+      "base": {
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [
+        "按 enable_thinking 布尔值分档，缺省非思考"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens",
+      "variant": [
+        "enable_thinking",
+        true,
+        {
+          "base": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "currency": "CNY",
+          "model_name": "qwen-plus-2025-07-14",
+          "requires": [],
+          "rules": [],
+          "unit": "million_tokens"
+        }
+      ]
+    },
+    "qwen-plus-2025-12-01": {
+      "base": {
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [
+        "按 enable_thinking 布尔值分档，缺省非思考"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2.4",
+            "output": "20"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "4.8",
+            "output": "48"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens",
+      "variant": [
+        "enable_thinking",
+        true,
+        {
+          "base": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "currency": "CNY",
+          "model_name": "qwen-plus-2025-12-01",
+          "requires": [],
+          "rules": [
+            {
+              "replace": {
+                "input": "2.4",
+                "output": "24"
+              },
+              "when": {
+                "context": {
+                  "gt": 128000,
+                  "lte": 256000
+                }
+              }
+            },
+            {
+              "replace": {
+                "input": "4.8",
+                "output": "64"
+              },
+              "when": {
+                "context": {
+                  "gt": 256000
+                }
+              }
+            }
+          ],
+          "unit": "million_tokens"
+        }
+      ]
+    },
+    "qwen-plus-character": {
+      "base": {
+        "cache_read": "0.16",
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-plus-latest": {
+      "base": {
+        "input": "0.8",
+        "output": "2"
+      },
+      "notes": [
+        "按 enable_thinking 布尔值分档，缺省非思考"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2.4",
+            "output": "20"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "4.8",
+            "output": "48"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens",
+      "variant": [
+        "enable_thinking",
+        true,
+        {
+          "base": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "currency": "CNY",
+          "model_name": "qwen-plus-latest",
+          "requires": [],
+          "rules": [
+            {
+              "replace": {
+                "input": "2.4",
+                "output": "24"
+              },
+              "when": {
+                "context": {
+                  "gt": 128000,
+                  "lte": 256000
+                }
+              }
+            },
+            {
+              "replace": {
+                "input": "4.8",
+                "output": "64"
+              },
+              "when": {
+                "context": {
+                  "gt": 256000
+                }
+              }
+            }
+          ],
+          "unit": "million_tokens"
+        }
+      ]
+    },
+    "qwen-vl-ocr": {
+      "base": {
+        "input": "0.3",
+        "output": "0.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-vl-ocr-2024-10-28": {
+      "base": {
+        "input": "5",
+        "output": "5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen-vl-ocr-2025-11-20": {
+      "base": {
+        "input": "0.3",
+        "output": "0.5"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3-coder-flash": {
+      "base": {
+        "cache_read": "0.2",
+        "input": "1",
+        "output": "4"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.30",
+            "input": "1.5",
+            "output": "6"
+          },
+          "when": {
+            "context": {
+              "gt": 32000,
+              "lte": 128000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.50",
+            "input": "2.5",
+            "output": "10"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "1.0",
+            "input": "5",
+            "output": "25"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3-coder-flash-2025-07-28": {
+      "base": {
+        "input": "1",
+        "output": "4"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "1.5",
+            "output": "6"
+          },
+          "when": {
+            "context": {
+              "gt": 32000,
+              "lte": 128000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "2.5",
+            "output": "10"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "5",
+            "output": "25"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3-livetranslate-flash": {
+      "base": {
+        "audio_input": "10",
+        "audio_output": "40",
+        "image_input": "4",
+        "input": "10",
+        "output": "10"
+      },
+      "notes": [
+        "输入渠道需上报音频和图像 Token"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3-livetranslate-flash-2025-12-01": {
+      "base": {
+        "audio_input": "10",
+        "audio_output": "40",
+        "image_input": "4",
+        "input": "10",
+        "output": "10"
+      },
+      "notes": [
+        "输入渠道需上报音频和图像 Token"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3-vl-plus": {
+      "base": {
+        "cache_read": "0.2",
+        "input": "1",
+        "output": "10"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.30",
+            "input": "1.5",
+            "output": "15"
+          },
+          "when": {
+            "context": {
+              "gt": 32000,
+              "lte": 128000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.6",
+            "input": "3",
+            "output": "30"
+          },
+          "when": {
+            "context": {
+              "gt": 128000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-122b-a10b": {
+      "base": {
+        "input": "0.8",
+        "output": "6.4"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2",
+            "output": "16"
+          },
+          "when": {
+            "context": {
+              "gt": 128000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-27b": {
+      "base": {
+        "input": "0.6",
+        "output": "4.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "1.8",
+            "output": "14.4"
+          },
+          "when": {
+            "context": {
+              "gt": 128000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-35b-a3b": {
+      "base": {
+        "input": "0.4",
+        "output": "3.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "1.6",
+            "output": "12.8"
+          },
+          "when": {
+            "context": {
+              "gt": 128000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-397b-a17b": {
+      "base": {
+        "input": "1.2",
+        "output": "7.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "3",
+            "output": "18"
+          },
+          "when": {
+            "context": {
+              "gt": 128000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-flash": {
+      "base": {
+        "input": "0.2",
+        "output": "2"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "1.2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-flash-2026-02-23": {
+      "base": {
+        "input": "0.2",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "0.8",
+            "output": "8"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "1.2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-livetranslate-flash-realtime": {
+      "base": {
+        "audio_input": "40",
+        "audio_output": "160",
+        "image_input": "3.3",
+        "input": "40",
+        "output": "100"
+      },
+      "notes": [
+        "输入渠道需上报音频和图像 Token"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-livetranslate-flash-realtime-2026-05-19": {
+      "base": {
+        "audio_input": "40",
+        "audio_output": "160",
+        "image_input": "3.3",
+        "input": "40",
+        "output": "100"
+      },
+      "notes": [
+        "输入渠道需上报音频和图像 Token"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-ocr": {
+      "base": {
+        "input": "0.5",
+        "output": "2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-plus": {
+      "base": {
+        "input": "0.8",
+        "output": "4.8"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "4",
+            "output": "24"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-plus-2026-02-15": {
+      "base": {
+        "input": "0.8",
+        "output": "4.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "4",
+            "output": "24"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.5-plus-2026-04-20": {
+      "base": {
+        "input": "0.8",
+        "output": "4.8"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "2",
+            "output": "12"
+          },
+          "when": {
+            "context": {
+              "gt": 128000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "input": "4",
+            "output": "24"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-27b": {
+      "base": {
+        "input": "3",
+        "output": "18"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-35b-a3b": {
+      "base": {
+        "input": "1.8",
+        "output": "10.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-flash": {
+      "base": {
+        "input": "1.2",
+        "output": "7.2"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "4.8",
+            "output": "28.8"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-flash-2026-04-16": {
+      "base": {
+        "input": "1.2",
+        "output": "7.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "4.8",
+            "output": "28.8"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-plus": {
+      "base": {
+        "input": "2",
+        "output": "12"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "8",
+            "output": "48"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.6-plus-2026-04-02": {
+      "base": {
+        "input": "2",
+        "output": "12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "input": "8",
+            "output": "48"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-flash": {
+      "base": {
+        "cache_read": "0.04",
+        "input": "0.2",
+        "output": "0.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.12",
+            "input": "0.6",
+            "output": "2.4"
+          },
+          "when": {
+            "context": {
+              "gt": 32000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.24",
+            "input": "1.2",
+            "output": "4.8"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-flash-2026-07-15": {
+      "base": {
+        "cache_read": "0.04",
+        "input": "0.2",
+        "output": "0.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "0.12",
+            "input": "0.6",
+            "output": "2.4"
+          },
+          "when": {
+            "context": {
+              "gt": 32000,
+              "lte": 256000
+            }
+          }
+        },
+        {
+          "replace": {
+            "cache_read": "0.24",
+            "input": "1.2",
+            "output": "4.8"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-max": {
+      "base": {
+        "cache_read": "2.4",
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-max-2026-05-17": {
+      "base": {
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-max-2026-05-20": {
+      "base": {
+        "cache_read": "2.4",
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-max-2026-06-08": {
+      "base": {
+        "cache_read": "2.4",
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-max-preview": {
+      "base": {
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-plus": {
+      "base": {
+        "cache_read": "0.4",
+        "input": "2",
+        "output": "8"
+      },
+      "notes": [
+        "按目录原价，不计限时折扣"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "1.2",
+            "input": "6",
+            "output": "24"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.7-plus-2026-05-26": {
+      "base": {
+        "cache_read": "0.4",
+        "input": "2",
+        "output": "8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "1.2",
+            "input": "6",
+            "output": "24"
+          },
+          "when": {
+            "context": {
+              "gt": 256000
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-2.4t-a95b": {
+      "base": {
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-27b": {
+      "base": {
+        "cache_read": "0.6",
+        "input": "3",
+        "output": "12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-flash": {
+      "base": {
+        "input": "0.8",
+        "output": "2.7"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-livetranslate-flash-realtime": {
+      "base": {
+        "audio_input": "40",
+        "audio_output": "160",
+        "image_input": "3.3",
+        "input": "40",
+        "output": "100"
+      },
+      "notes": [
+        "输入渠道需上报音频和图像 Token"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-max": {
+      "base": {
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen3.8-max-0902": {
+      "base": {
+        "input": "12",
+        "output": "36"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen4-35b-a3b": {
+      "base": {
+        "input": "0.4",
+        "output": "2.4"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "qwen4-max": {
+      "base": {
+        "input": "10",
+        "output": "30"
+      },
+      "notes": [
+        "未匹配所选缓存费率，命中量并入普通输入"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "cn-beijing",
+  "source": "qwen-cn"
+}

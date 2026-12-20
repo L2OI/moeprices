@@ -1,0 +1,193 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:35+00:00",
+    "sha256": "db1b4a6c5f4c58e438a0db9efdfda16cf0f3a7fd06f733fb356d0f0c39cab3ec",
+    "source": "zhipu-cn",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+  },
+  "models": {
+    "GLM-5": {
+      "base": {
+        "cache_read": "1",
+        "input": "4",
+        "output": "18"
+      },
+      "notes": [
+        "按所选 GLM 口径 32K=32768"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "1.5",
+            "input": "6",
+            "output": "22"
+          },
+          "when": {
+            "context": {
+              "gte": 32768
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "GLM-5-Turbo": {
+      "base": {
+        "cache_read": "1.2",
+        "input": "5",
+        "output": "22"
+      },
+      "notes": [
+        "按所选 GLM 口径 32K=32768"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "1.8",
+            "input": "7",
+            "output": "26"
+          },
+          "when": {
+            "context": {
+              "gte": 32768
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "GLM-5.1": {
+      "base": {
+        "cache_read": "1.3",
+        "input": "6",
+        "output": "24"
+      },
+      "notes": [
+        "按所选 GLM 口径 32K=32768"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "2",
+            "input": "8",
+            "output": "28"
+          },
+          "when": {
+            "context": {
+              "gte": 32768
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "GLM-5.2": {
+      "base": {
+        "cache_read": "2",
+        "input": "8",
+        "output": "28"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5.3": {
+      "base": {
+        "cache_read": "2",
+        "input": "8",
+        "output": "28"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5.3-Flash": {
+      "base": {
+        "cache_read": "0.23",
+        "input": "0.8",
+        "output": "2.8"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5.3-FlashX": {
+      "base": {
+        "cache_read": "0.57",
+        "input": "2",
+        "output": "7"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5.3-FlashX-Legal": {
+      "base": {
+        "cache_read": "0.57",
+        "input": "2",
+        "output": "7"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5.4": {
+      "base": {
+        "cache_read": "2",
+        "input": "8",
+        "output": "28"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "GLM-5V-Turbo": {
+      "base": {
+        "cache_read": "1.2",
+        "input": "5",
+        "output": "22"
+      },
+      "notes": [
+        "按所选 GLM 口径 32K=32768"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "cache_read": "1.8",
+            "input": "7",
+            "output": "26"
+          },
+          "when": {
+            "context": {
+              "gte": 32768
+            }
+          }
+        }
+      ],
+      "unit": "million_tokens"
+    },
+    "GLM-OCR": {
+      "base": {
+        "input": "0.2",
+        "output": "0.2"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "zhipu-cn"
+}

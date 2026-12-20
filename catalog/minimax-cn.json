@@ -1,0 +1,57 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-20T16:17:39+00:00",
+    "sha256": "a3c45572fee4accfb7d24a0a919a30a498215c1f97195a6f7bc8a13aa1ef6f71",
+    "source": "minimax-cn",
+    "url": "https://platform.minimaxi.com/docs/pricing/overview.md"
+  },
+  "models": {
+    "MiniMax-Internal-Model": {
+      "base": {
+        "cache_read": "0.30",
+        "input": "5.00",
+        "output": "20.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "MiniMax-M3.1-Flash": {
+      "base": {
+        "cache_read": "0.10",
+        "input": "1.00",
+        "output": "4.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "MiniMax-M4": {
+      "base": {
+        "cache_read": "0.30",
+        "input": "5.00",
+        "output": "20.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "MiniMax-M4-Highspeed": {
+      "base": {
+        "cache_read": "0.60",
+        "input": "10.00",
+        "output": "40.00"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "minimax-cn"
+}
