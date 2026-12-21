@@ -20,7 +20,6 @@ def stage(providers):
         only=None,
         thinking="request",
         qwen_cache="implicit",
-        openai_write="split",
         glm_k=1024,
     )
     changes = []

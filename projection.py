@@ -1,7 +1,6 @@
 """NewAPI export projections. Never mutate source observations."""
 
 import re
-from copy import deepcopy
 from decimal import Decimal
 
 
@@ -266,26 +265,3 @@ def gemini(name, record, notes):
     if not {"input", "output"} <= base.keys():
         raise Skip("无标准输入输出对")
     return dict(tariff(name, base), currency="USD")
-
-
-def openai(record, args, notes):
-    def projected(mode):
-        row = deepcopy(record)
-        for rates in [row["base"], *(r["replace"] for r in row["rules"])]:
-            if mode != "off":
-                rates["cache_write"] = rates["cache_write_" + mode]
-            for ttl in ("30m", "12h"):
-                rates.pop("cache_write_" + ttl, None)
-        return row
-
-    mode = args.openai_write
-    if mode == "split":
-        notes.add("30m 用 cc，12h 用 cc12h；上游仅返回写入总量时按 30m 计")
-        return deepcopy(record)
-    if mode == "request":
-        notes.add("仅适用单一 TTL；未指定时 30m，混合断点无法拆分")
-        row = projected("30m")
-        row["variant"] = ("prompt_cache_options.ttl", "12h", projected("12h"))
-        return row
-    notes.add("缓存写入按 " + mode + " 处理，off 并入普通输入")
-    return projected(mode)

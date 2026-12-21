@@ -245,7 +245,8 @@ def projected_rows(args, providers, errors):
                     and provider == "openai"
                     and "cache_write_30m" in records.get("base", {})
                 ):
-                    row = projection.openai(records, args, notes)
+                    notes.add("30m 用 cc，12h 用 cc12h；上游仅返回写入总量时按 30m 计")
+                    row = deepcopy(records)
                 else:
                     row = normalize(provider, name, records)
                 if row.get("image_pricing"):
@@ -318,7 +319,6 @@ def projected_rows(args, providers, errors):
         options={
             k: getattr(args, k, None)
             for k in (
-                "openai_write",
                 "qwen_cache",
                 "thinking",
                 "glm_k",
