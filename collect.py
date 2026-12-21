@@ -64,34 +64,28 @@ def rendered(browser, name):
 
 
 def ming(text):
-    name = "ming-image-0.1-design"
-    section = " ".join(text.split()).split(name, 1)[-1].split("按张单价", 1)[0]
-    rates = {}
-    for field, label in (
-        ("input", "文本输入"),
-        ("image_input", "图片输入"),
-        ("image_output", "图片输出"),
+    section = " ".join(text.split()).split("官网优惠价", 1)
+    if len(section) != 2 or not re.search(r"元\s*/\s*百万\s*Token", section[0]):
+        raise ValueError("明图公告缺少百万 Token 价格表")
+    rows = {}
+    for name, listed, promo in re.findall(
+        r"(ming-image-0\.1-design(?:-layer)?)\s*[¥￥]\s*([\d.]+)\s*[¥￥]\s*([\d.]+)",
+        section[1],
     ):
-        match = re.search(
-            label + r"\s*[：:]?\s*(\d+(?:\.\d+)?)\s*元\s*/\s*百万\s*Tokens?",
-            section,
-            re.I,
+        rows[name] = global_prices.issue(
+            dict(list_price=listed, promotional_price=promo, unit="CNY/million_tokens"),
+            "公告优惠期限待核实，按张价格仅为估算",
         )
-        if not match or name not in text:
-            raise ValueError("明图公告缺少百万 Token 单价：" + label)
-        rates[field] = match[1]
-    return {
-        name: global_prices.issue(
-            rates, "人民币/百万 Token，文本与图片分计，按张价格仅为估算"
-        )
-    }
+    if not rows:
+        raise ValueError("未找到明图原价和优惠价")
+    return rows
 
 
 def ming_page(browser, name):
     page = browser.new_page(locale="zh-CN")
     try:
         page.goto(SOURCES[name]["url"], wait_until="domcontentloaded", timeout=45000)
-        page.get_by_text("图片输出", exact=False).first.wait_for(timeout=20000)
+        page.get_by_text("官网优惠价", exact=False).first.wait_for(timeout=20000)
         return page.content().encode(), ming(page.locator("body").inner_text())
     finally:
         page.close()
