@@ -1,0 +1,202 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:34+00:00",
+    "sha256": "61b3ed36def6cb33a37fe01293aaf7a881ec116fbfc452297b45c87f002b156a",
+    "source": "recraft-global",
+    "url": "https://www.recraft.ai/docs/api-reference/pricing.md"
+  },
+  "models": {
+    "recraft-v2": {
+      "base": {
+        "image": "0.022"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v2-vector": {
+      "base": {
+        "image": "0.044"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v3": {
+      "base": {
+        "image": "0.04"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v3-vector": {
+      "base": {
+        "image": "0.08"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4": {
+      "base": {
+        "image": "0.04"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-pro": {
+      "base": {
+        "image": "0.25"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-pro-vector": {
+      "base": {
+        "image": "0.30"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-styles": {
+      "base": {
+        "image": "0.035"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-styles-pro": {
+      "base": {
+        "image": "0.10"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-styles-pro-vector": {
+      "base": {
+        "image": "0.12"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-styles-vector": {
+      "base": {
+        "image": "0.05"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4-vector": {
+      "base": {
+        "image": "0.08"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1": {
+      "base": {
+        "image": "0.035"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-flash-v2": {
+      "base": {
+        "image": "0.007"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-pro": {
+      "base": {
+        "image": "0.21"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-pro-vector": {
+      "base": {
+        "image": "0.30"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-utility": {
+      "base": {
+        "image": "0.035"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-utility-pro": {
+      "base": {
+        "image": "0.21"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-utility-pro-vector": {
+      "base": {
+        "image": "0.30"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-utility-vector": {
+      "base": {
+        "image": "0.08"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "recraft-v4.1-vector": {
+      "base": {
+        "image": "0.08"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "recraft-global"
+}

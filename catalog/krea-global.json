@@ -1,0 +1,46 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:34+00:00",
+    "sha256": "420c4796c686c7aa43d6a19bdfe1e14c0f4ba623e63d06b37ffe1b8523610a56",
+    "source": "krea-global",
+    "url": "https://www.krea.ai/docs/developers/krea-2/overview.md"
+  },
+  "models": {
+    "krea-2-large": {
+      "base": {
+        "image": "0.060"
+      },
+      "notes": [
+        "基准按文生图（$0.060/张）计价；含风格参考 $0.065/张，含情绪板 $0.070/张（情绪板与风格参考同时使用时仅按情绪板单价计费，不叠加）"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "krea-2-medium": {
+      "base": {
+        "image": "0.030"
+      },
+      "notes": [
+        "基准按文生图（$0.030/张）计价；含风格参考 $0.035/张，含情绪板 $0.040/张（情绪板与风格参考同时使用时仅按情绪板单价计费，不叠加）"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "krea-2-medium-turbo": {
+      "base": {
+        "image": "0.015"
+      },
+      "notes": [
+        "基准按文生图（$0.015/张）计价；含风格参考 $0.0175/张，含情绪板 $0.020/张（情绪板与风格参考同时使用时仅按情绪板单价计费，不叠加）"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "krea-global"
+}

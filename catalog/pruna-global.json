@@ -1,0 +1,46 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:34+00:00",
+    "sha256": "0aac2cc5dc6423b7348e5be3ef29dba285ad88deb5c54ae7ea18dcd2b0f601e6",
+    "source": "pruna-global",
+    "url": "https://www.pruna.ai/pricing"
+  },
+  "models": {
+    "p-image": {
+      "base": {
+        "image": "0.005"
+      },
+      "notes": [
+        "官网标明为起价（Price from $0.005 / image output），按输出图片计费；不同参数或规格可能上浮，推理服务商可联系获取优惠价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "p-image-2": {
+      "base": {
+        "image": "0.001"
+      },
+      "notes": [
+        "官网标明为起价（Price from $0.001 / image output），按输出图片计费；不同参数或规格可能上浮，推理服务商可联系获取优惠价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "p-image-edit": {
+      "base": {
+        "image": "0.010"
+      },
+      "notes": [
+        "官网标明为起价（Price from $0.010 / image output），按输出图片计费；不同参数或规格可能上浮，推理服务商可联系获取优惠价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "pruna-global"
+}

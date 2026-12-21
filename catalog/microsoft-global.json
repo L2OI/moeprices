@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:47+00:00",
+    "sha256": "ce1bcd117c30301131184bb83fbb349b1266abd143e5102aeb85c3238f9b87ff",
+    "source": "microsoft-global",
+    "url": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/"
+  },
+  "models": {
+    "mai-image-2.6-flash": {
+      "base": {
+        "image_input": "2.5",
+        "image_output": "19.0",
+        "input": "1.75"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "mai-image-2.7-flash": {
+      "base": {
+        "image_input": "2.5",
+        "image_output": "10.0",
+        "input": "1.75"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "global",
+  "source": "microsoft-global"
+}

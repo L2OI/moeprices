@@ -1,0 +1,124 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:33+00:00",
+    "sha256": "7bd305b3bc12b4d90b6323ee50c98fcc8a7ad26299a37fa2e41ef3f1de606c9a",
+    "source": "bfl-global",
+    "url": "https://bfl.ai/pricing"
+  },
+  "models": {
+    "flux-2-flex": {
+      "base": {
+        "image": "0.05"
+      },
+      "notes": [
+        "官网按百万像素计费：首 1MP $0.05，超出部分 $0.05/MP，参考图 $0.05/MP；目录基准按无参考图 1MP 单张计价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "flux-2-klein-4b": {
+      "base": {
+        "image": "0.014"
+      },
+      "notes": [
+        "官网按百万像素计费：首 1MP $0.014，超出部分 $0.001/MP，参考图 $0.001/MP；目录基准按无参考图 1MP 单张计价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "flux-2-klein-9b": {
+      "base": {
+        "image": "0.015"
+      },
+      "notes": [
+        "官网按百万像素计费：首 1MP $0.015，超出部分 $0.002/MP，参考图 $0.002/MP；目录基准按无参考图 1MP 单张计价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "flux-2-max": {
+      "base": {
+        "image": "0.07"
+      },
+      "notes": [
+        "官网按百万像素计费：首 1MP $0.07，超出部分 $0.03/MP，参考图 $0.03/MP；目录基准按无参考图 1MP 单张计价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "flux-2-pro": {
+      "base": {
+        "image": "0.03"
+      },
+      "notes": [
+        "官网按百万像素计费：首 1MP $0.03，超出部分 $0.015/MP，参考图 $0.015/MP；目录基准按无参考图 1MP 单张计价"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "flux-3-image": {
+      "base": {
+        "image": "0.048"
+      },
+      "notes": [
+        "基准按 1K（$0.048/张）计价，规则已覆盖 2K（$0.10/张）和 4K（$0.607/张）；官网另列 768×768 $0.041/张、1.5K $0.07/张"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "image": "0.10"
+          },
+          "when": {
+            "resolution": "2K"
+          }
+        },
+        {
+          "replace": {
+            "image": "0.607"
+          },
+          "when": {
+            "resolution": "4K"
+          }
+        }
+      ],
+      "unit": "image"
+    },
+    "flux-3-image-klein": {
+      "base": {
+        "image": "0.009"
+      },
+      "notes": [
+        "基准按 1K（$0.009/张）计价，规则已覆盖 2K（$0.014/张）和 4K（$0.036/张）；官网另列 768×768 $0.008/张、1.5K $0.011/张"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "image": "0.014"
+          },
+          "when": {
+            "resolution": "2K"
+          }
+        },
+        {
+          "replace": {
+            "image": "0.036"
+          },
+          "when": {
+            "resolution": "4K"
+          }
+        }
+      ],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "bfl-global"
+}

@@ -1,0 +1,22 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:35+00:00",
+    "sha256": "8661b8fb895cc24f3cc595e7b70fb5d406f975c91323a0f7df28b891e6f1da66",
+    "source": "meta-global",
+    "url": "https://dev.meta.ai/models/muse-image/"
+  },
+  "models": {
+    "muse-image-2.0": {
+      "base": {
+        "image": "0.01"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "meta-global"
+}

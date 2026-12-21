@@ -1,0 +1,113 @@
+{
+  "currency": "USD",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:34+00:00",
+    "sha256": "3d00f2d17431937bc92a217c38c87bb5e7192193585d151733c5d358520170bc",
+    "source": "ideogram-global",
+    "url": "https://ideogram.ai/pricing/api/"
+  },
+  "models": {
+    "ideogram-2.0": {
+      "base": {
+        "image": "0.08"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-2 的 Default 档（$0.08/张）计价；同接口 Turbo $0.05/张、Quality $0.12/张"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "ideogram-2a": {
+      "base": {
+        "image": "0.04"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-2a 的 Default 档（$0.04/张）计价；同接口 Turbo $0.025/张、Quality $0.06/张"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "ideogram-3.0": {
+      "base": {
+        "image": "0.06"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-3 的 Default 档（$0.06/张）计价；同接口 Flash/Turbo $0.03/张、Quality $0.09/张",
+        "其他接口按功能分档：Character Reference $0.10–$0.20/张，Transparent（含 2X/4X 放大）$0.04–$0.26/张，Reframe $0.03–$0.09/张，Custom Model $0.06–$0.18/张"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "ideogram-4.0": {
+      "base": {
+        "image": "0.06"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-4 的 Default 档（$0.06/张）计价；同接口 Turbo $0.03/张、Quality $0.10/张",
+        "其他接口按功能分档：Transparent（含放大）$0.03–$0.42/张，Custom Model $0.06–$0.20/张"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "ideogram-4.5": {
+      "base": {
+        "image": "0.06"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-4-5 的 Medium 1K/2K 档（$0.06/张）计价；同接口无参考图 Low $0.03/张、High $0.10/张",
+        "带参考图（with source images）$0.008–$0.22/张；Precise Edit $0.008–$0.22/张，Remix $0.03–$0.22/张"
+      ],
+      "requires": [],
+      "rules": [],
+      "unit": "image"
+    },
+    "ideogram-4.6": {
+      "base": {
+        "image": "0.06"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/ideogram-4-6 无参考图 Medium 1K/2K（$0.06/张）计价，规则已覆盖 Medium 4K（$0.12/张）",
+        "同接口无参考图 Very Low 1K/2K $0.008/张，Low 1K/2K $0.03 / 4K $0.06，High 1K/2K $0.10 / 4K $0.20；带参考图、Precise Edit 与 Remix 最高至 $0.60/张（High 4K）"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "image": "0.12"
+          },
+          "when": {
+            "resolution": "4K"
+          }
+        }
+      ],
+      "unit": "image"
+    },
+    "p-image-ideogram": {
+      "base": {
+        "image": "0.01"
+      },
+      "notes": [
+        "基准按 /v2/image/generate/p-image-ideogram 的 Medium 1K（$0.01/张）计价，规则已覆盖 Medium 2K（$0.02/张）",
+        "全质量档位（1K / 2K）：Very Low $0.003/$0.006，Low $0.0075/$0.015，Medium $0.01/$0.02，High $0.015/$0.03，Very High $0.033/$0.066"
+      ],
+      "requires": [],
+      "rules": [
+        {
+          "replace": {
+            "image": "0.02"
+          },
+          "when": {
+            "resolution": "2K"
+          }
+        }
+      ],
+      "unit": "image"
+    }
+  },
+  "region": "global",
+  "source": "ideogram-global"
+}

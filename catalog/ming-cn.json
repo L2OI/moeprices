@@ -1,0 +1,41 @@
+{
+  "currency": "CNY",
+  "evidence": {
+    "observed_at": "2026-12-21T03:09:19+00:00",
+    "sha256": "316f9651e6c3781bd16658704598325b53fc9f1518c3166a0cde5514cb857ba1",
+    "source": "ming-cn",
+    "url": "https://maas.antdigital.com/dt-maas-docs/updates/ming-image-design-free-ending"
+  },
+  "models": {
+    "ming-image-0.1-design": {
+      "base": {
+        "input": "12.5",
+        "output": "12.5"
+      },
+      "notes": [
+        "官网按总 Token 统一计价（原价 ¥12.5/百万 Token），未区分输入与输出单价，目录以 input/output 同价表达",
+        "官方估算每百万 Token 约可生成 250 张 1K 图片（原价约 ¥0.05/张、官网优惠价约 ¥0.02/张），仅供参考，实际按 Token 用量计费"
+      ],
+      "promotion": "官网优惠价 ¥5/百万 Token（原价 4 折，北京时间 2026 年 11 月 11 日 10:00 起生效，优惠期限未公布，以模型详情页和控制台实际展示为准）",
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "ming-image-0.1-design-layer": {
+      "base": {
+        "input": "12.5",
+        "output": "12.5"
+      },
+      "notes": [
+        "官网按总 Token 统一计价（原价 ¥12.5/百万 Token），未区分输入与输出单价，目录以 input/output 同价表达",
+        "官方估算每百万 Token 约可生成 250 张 1K 图片（原价约 ¥0.05/张、官网优惠价约 ¥0.02/张），仅供参考，实际按 Token 用量计费"
+      ],
+      "promotion": "官网优惠价 ¥5/百万 Token（原价 4 折，北京时间 2026 年 11 月 11 日 10:00 起生效，优惠期限未公布，以模型详情页和控制台实际展示为准）",
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    }
+  },
+  "region": "CN",
+  "source": "ming-cn"
+}
