@@ -63,24 +63,38 @@ def rendered(browser, name):
         page.close()
 
 
-def ming(tables):
-    rows = {}
-    for _, grid in tables:
-        if not grid or grid[0] != ["模型名称", "1K", "2K", "4K"]:
-            continue
-        for cells in grid[1:]:
-            if (
-                cells[0] == "ming-image-0.1-design"
-                and len(cells) == 4
-                and all("元/张" in c for c in cells[1:])
-            ):
-                rows[cells[0]] = global_prices.issue(
-                    dict(zip(grid[0][1:], cells[1:])),
-                    "按分辨率分档，核对公告生效时间与当前价格",
-                )
-    if not rows:
-        raise ValueError("未找到明图分辨率报价")
-    return rows
+def ming(text):
+    name = "ming-image-0.1-design"
+    section = " ".join(text.split()).split(name, 1)[-1].split("按张单价", 1)[0]
+    rates = {}
+    for field, label in (
+        ("input", "文本输入"),
+        ("image_input", "图片输入"),
+        ("image_output", "图片输出"),
+    ):
+        match = re.search(
+            label + r"\s*[：:]?\s*(\d+(?:\.\d+)?)\s*元\s*/\s*百万\s*Tokens?",
+            section,
+            re.I,
+        )
+        if not match or name not in text:
+            raise ValueError("明图公告缺少百万 Token 单价：" + label)
+        rates[field] = match[1]
+    return {
+        name: global_prices.issue(
+            rates, "人民币/百万 Token，文本与图片分计，按张价格仅为估算"
+        )
+    }
+
+
+def ming_page(browser, name):
+    page = browser.new_page(locale="zh-CN")
+    try:
+        page.goto(SOURCES[name]["url"], wait_until="domcontentloaded", timeout=45000)
+        page.get_by_text("图片输出", exact=False).first.wait_for(timeout=20000)
+        return page.content().encode(), ming(page.locator("body").inner_text())
+    finally:
+        page.close()
 
 
 def tencent(raw):
@@ -313,6 +327,8 @@ def sync(providers, due, *, report_errors=False):
                 elif provider == "deepseek":
                     raw = download(name)
                     rows = {m["model"]: m for m in deepseek.parse(raw)}
+                elif provider == "ming":
+                    raw, rows = ming_page(browser, name)
                 elif provider == "tencent":
                     raw = download(name)
                     rows = tencent(raw)
@@ -321,10 +337,7 @@ def sync(providers, due, *, report_errors=False):
                     rows = extract(provider, markdown(raw))
                 else:
                     raw, tables = rendered(browser, name)
-                    if provider == "ming":
-                        rows = ming(tables)
-                    else:
-                        rows = extract(provider, tables)
+                    rows = extract(provider, tables)
                 cache = download(name, "cache_url") if provider == "qwen" else None
                 save(name, raw, rows, cache)
             except Exception as exc:
