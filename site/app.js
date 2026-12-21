@@ -29,6 +29,8 @@
     cache_read: "缓存命中 (读)",
     cache_write: "缓存写入",
     cache_write_5m: "5 分钟缓存写入",
+    cache_write_30m: "30 分钟缓存写入",
+    cache_write_12h: "12 小时缓存写入",
     cache_write_1h: "1 小时缓存写入",
     image: "输出图片 (每张)",
     image_input: "图片输入",
@@ -189,7 +191,7 @@
         '<span class="tk-fn">$1</span>',
       )
       .replace(
-        /\b(p|c|cr|cc1h|cc|img_o|img_cr|img|ai|ao|len|image_count)\b/g,
+        /\b(p|c|cr|cc12h|cc1h|cc|img_o|img_cr|img|ai|ao|len|image_count)\b/g,
         '<span class="tk-kw">$1</span>',
       )
       .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tk-num">$1</span>');
@@ -1456,6 +1458,7 @@
           <code class="arch-mono">cr</code> 缓存命中读取 ·
           <code class="arch-mono">cc</code> 缓存写入 (含 5m) ·
           <code class="arch-mono">cc1h</code> 1h 缓存写入 ·
+          <code class="arch-mono">cc12h</code> 12h 缓存写入 ·
           <code class="arch-mono">len</code> 请求原始上下文总长 ·
           <code class="arch-mono">image_count</code> 输出图片张数 ·
           <code class="arch-mono">fixed(x)</code> 固定金额 (${escapeHtml(m.currency)})。
@@ -1727,6 +1730,8 @@
           base.cache_read != null ||
           base.cache_write != null ||
           base.cache_write_5m != null ||
+          base.cache_write_30m != null ||
+          base.cache_write_12h != null ||
           base.cache_write_1h != null;
 
         if (hasRules) tieredCount += 1;

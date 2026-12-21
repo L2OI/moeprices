@@ -33,7 +33,7 @@
 | `--qwen-cache` | 默认 `implicit`，可选 `explicit` 或 `off`。使用同次采集的北京缓存清单与折扣，排除官方例外型号。原文摘要见 `evidence.qwen-cn.cache`，旧观察缺此字段时先 `sync qwen`。没有所选折扣时缓存计入普通输入。显式模式要求渠道区分读写，不用于混合缓存。 |
 | `--thinking` | 默认 `request` 按布尔 `enable_thinking`，缺省走非思考。若实际渠道默认思考或不传参数，按需选 `on` 或 `off`。同价自动合并。Qwen 阶梯按十进制 K/M。 |
 | `--glm-k` | 默认按项目旧口径 `1024`，可选 `1000`。官网仅写 32K，不据此断言官方整数边界。专用语音、重排和非 Token 条目跳过。 |
-| `--openai-write` | 默认 `request` 按 `prompt_cache_options.ttl` 选 `30m` 或 `12h`，未指定按 30m。也可固定 `30m`、`12h`，或 `off` 并入普通输入。仅适用于网关收到写入总量、没有混合断点或覆盖时长的请求，不能用旧的 `prompt_cache_retention` 代替。 |
+| `--openai-write` | 默认 `split` 按用量明细拆分，要求网关支持 `cc12h`。本地适配版只有写入总量时按 30m 计。旧网关可选 `request` 按 `prompt_cache_options.ttl` 选价（缺省 30m），或固定 `30m`、`12h`，或 `off` 并入普通输入。 |
 
 兼容模式下 DeepSeek 按北京时间工作日峰谷，不排除节假日。Gemini 同价模态合并，音频或图片差价用实际用量变量，音频缓存差价、独立视频费率及按小时存储费不在支持范围。上线前检查 `assumptions`、`promotions`、`excluded_services` 和目标渠道用量。跳过与零价含义不同。
 
@@ -51,6 +51,7 @@ $py = '.venv/Scripts/python'
 | 输入 | NewAPI |
 |---|---|
 | `million_tokens` 的 `input/output/cache_read` | `p/c/cr`，单价按百万，显式免费保留零项 |
+| `cache_write_30m`、`cache_write_12h` | OpenAI 分别使用 `cc`、`cc12h`，基础档和上下文阶梯均按实际写入量计价 |
 | `cache_write` 或 `cache_write_5m`、`cache_write_1h` | `cc`、`cc1h`，仅在渠道确实上报对应维度时填写 |
 | `image_input/image_output/image_cache_read`、`audio_input/audio_output` | `img/img_o/img_cr`、`ai/ao` |
 | `request` 与 `image` | `fixed` 按次，按输出张数另乘 `image_count` |

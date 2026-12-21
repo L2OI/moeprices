@@ -263,8 +263,8 @@ if __name__ == "__main__":
         )
         command.add_argument(
             "--openai-write",
-            choices=["request", "30m", "12h", "off"],
-            default="request",
+            choices=["split", "request", "30m", "12h", "off"],
+            default="split",
         )
         command.add_argument("--glm-k", choices=[1000, 1024], type=int, default=1024)
     calc.set_defaults(only="image")

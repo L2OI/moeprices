@@ -11,7 +11,9 @@ TOKENS = {
     "cache_read": "cr",
     "cache_write": "cc",
     "cache_write_5m": "cc",
+    "cache_write_30m": "cc",
     "cache_write_1h": "cc1h",
+    "cache_write_12h": "cc12h",
     "image_input": "img",
     "image_output": "img_o",
     "image_cache_read": "img_cr",
@@ -45,7 +47,7 @@ def leaf(unit, rates, label):
     unknown = rates.keys() - TOKENS.keys()
     if unknown:
         raise ValueError("未映射价格字段 " + ",".join(sorted(unknown)))
-    if "cache_write" in rates and "cache_write_5m" in rates:
+    if len(rates.keys() & {"cache_write", "cache_write_5m", "cache_write_30m"}) > 1:
         raise ValueError("cc 重复映射")
     terms = [f"{var} * {amount(rates[k])}" for k, var in TOKENS.items() if k in rates]
     return f'tier("{label}", ' + " + ".join(terms) + ")"
