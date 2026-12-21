@@ -102,7 +102,7 @@ def unpack(provider, record):
 
 
 def normalize(provider, name, records):
-    if provider in PARSERS or provider == "tencent":
+    if provider in PARSERS or provider in ("tencent", "ming"):
         if "review" in records:
             raise ValueError(records["review"])
         return records

@@ -83,5 +83,61 @@
     "currency": "USD",
     "region": "global",
     "interval_hours": 24
+  },
+  "bfl-global": {
+    "url": "https://bfl.ai/pricing",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "ideogram-global": {
+    "url": "https://ideogram.ai/pricing/api/",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "krea-global": {
+    "url": "https://www.krea.ai/docs/developers/krea-2/overview.md",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "recraft-global": {
+    "url": "https://www.recraft.ai/docs/api-reference/pricing.md",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "pruna-global": {
+    "url": "https://www.pruna.ai/pricing",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "meta-global": {
+    "url": "https://dev.meta.ai/models/muse-image/",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "microsoft-global": {
+    "url": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+    "adapter": "usd",
+    "currency": "USD",
+    "region": "global",
+    "interval_hours": 24
+  },
+  "ming-cn": {
+    "url": "https://maas.antdigital.com/dt-maas-docs/updates/ming-image-design-free-ending",
+    "adapter": "table",
+    "currency": "CNY",
+    "region": "CN",
+    "interval_hours": 24
   }
 }

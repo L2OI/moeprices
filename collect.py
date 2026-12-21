@@ -17,6 +17,7 @@ PATTERNS = {
     "mimo": r"^mimo-v",
     "minimax": r"^minimax-",
     "qwen": r"^qwen",
+    "ming": r"^ming-image-",
     "seedream": r"^(?:doubao[- ])?seedream",
 }
 
@@ -60,6 +61,26 @@ def rendered(browser, name):
         return page.content().encode(), page.evaluate(TABLES)
     finally:
         page.close()
+
+
+def ming(tables):
+    rows = {}
+    for _, grid in tables:
+        if not grid or grid[0] != ["模型名称", "1K", "2K", "4K"]:
+            continue
+        for cells in grid[1:]:
+            if (
+                cells[0] == "ming-image-0.1-design"
+                and len(cells) == 4
+                and all("元/张" in c for c in cells[1:])
+            ):
+                rows[cells[0]] = global_prices.issue(
+                    dict(zip(grid[0][1:], cells[1:])),
+                    "按分辨率分档，核对公告生效时间与当前价格",
+                )
+    if not rows:
+        raise ValueError("未找到明图分辨率报价")
+    return rows
 
 
 def tencent(raw):
@@ -265,7 +286,15 @@ def sync(providers, due, *, report_errors=False):
                         hours=SOURCES[name]["interval_hours"]
                     ):
                         continue
-                if provider in ("openai", "kimi", "qwen", "zhipu", "seedream", "mimo"):
+                if provider in (
+                    "openai",
+                    "kimi",
+                    "qwen",
+                    "zhipu",
+                    "seedream",
+                    "mimo",
+                    "ming",
+                ):
                     if not browser:
                         from playwright.sync_api import sync_playwright
 
@@ -292,7 +321,10 @@ def sync(providers, due, *, report_errors=False):
                     rows = extract(provider, markdown(raw))
                 else:
                     raw, tables = rendered(browser, name)
-                    rows = extract(provider, tables)
+                    if provider == "ming":
+                        rows = ming(tables)
+                    else:
+                        rows = extract(provider, tables)
                 cache = download(name, "cache_url") if provider == "qwen" else None
                 save(name, raw, rows, cache)
             except Exception as exc:

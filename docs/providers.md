@@ -1,6 +1,6 @@
 # 原厂采集卡
 
-网址只在 [sources.json](../sources.json) 维护。以下是阅读路径和判断标准，页面结构需要在下一次获准核价时确认。国内来源按人民币登记，四个 global 来源按美元登记。地域与原文不符时暂停，另建来源键。
+网址只在 [sources.json](../sources.json) 维护。以下是阅读路径和判断标准，页面结构需要在下一次获准核价时确认。国内来源按人民币登记，global 来源按美元登记。地域与原文不符时暂停，另建来源键。
 
 ## 通用顺序
 
@@ -19,6 +19,7 @@
 | `qwen-cn` | 中国内地北京地域的通义千问系列 | 仅保留原厂 Qwen。先展开跨行模型名，再按思考模式、输入长度和输出列配对。另查 Batch 与缓存折扣脚注，排除同页 DeepSeek。 |
 | `mimo-cn` | 小米国内语言模型表 | 保留实时与批量、缓存命中与未命中，排除海外美元表。 |
 | `seedream-cn` | 火山方舟图片生成模型表 | 区分输入与输出张数、像素区间、图层拆分、首张免费。 |
+| `ming-cn` | 蚂蚁百灵明图收费公告 | 按 1K、2K、4K 留存元/张，核对生效时间。公告样本已核验，本地代理连接重置。 |
 
 十二家脚本及依赖见 [sync](sync.md)。
 
@@ -39,3 +40,10 @@
 | claude-global | Model pricing 首表，5m、1h 写入与缓存命中 | 按官方模型概览维护 CLAUDE_IDS 白名单。新名称须先确认，已退役项跳过。 |
 | gemini-global | 各模型 Standard 表中 USD Paid Tier | 仅单一文本价格自动转换。混合模态、分档或独立存储费复核。 |
 | grok-global | Text API Pricing 及图像生成 | 区分严格小于和大于等于。按张输出，按秒留待核对。 |
+| bfl-global | FLUX 图片价格 | FLUX.2 分首个、追加及参考图百万像素，FLUX 3 按分辨率复核。 |
+| ideogram-global | API 明细行 | 保留接口、质量和分辨率，包括 P-Image Ideogram。忽略订阅与起价摘要。 |
+| krea-global | Krea 2 Pricing 和 Endpoints | 根据端点识别 Turbo、Medium、Large，保留文生图、风格和情绪板各档。 |
+| recraft-global | Text-to-image models | 每张美元价，区分版本和矢量档，Flash V2 不映射为 Flash。 |
+| pruna-global | Performance Models | 按模型列对应输出图片起价，排除重复试衣费，起价需复核。 |
+| meta-global | Muse Image 模型页 | 只登记表中版本号和每张价格。 |
+| microsoft-global | Azure 美国东部 Global 价 | MAI Image Flash 按百万 token 区分文本输入、图片输入与图片输出。 |

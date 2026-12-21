@@ -294,3 +294,147 @@ def parse(provider, raw):
     if not rows:
         raise ValueError("原厂文档没有匹配的价格表")
     return rows
+
+
+def visible_text(page):
+    page = re.sub(r"<(script|style)\b.*?</\1>", "", page, flags=re.S)
+    return " ".join(unescape(re.sub("<[^>]+>", " ", page)).split())
+
+
+def meta(text):
+    for name, price in re.findall(
+        r"(muse-image-[\d.]+) \$([\d.]+)/image", visible_text(text)
+    ):
+        yield name, tariff(name, {"image": price}, unit="image")
+
+
+def microsoft(text):
+    import json
+
+    for table in re.findall(r"<table\b.*?</table>", text, re.S):
+        if "Output (Per 1M tokens)" not in table:
+            continue
+        for model, body in re.findall(
+            r"<td>(MAI-Image-[\d.]+ Flash) Global</td>(.*?)</tr>", table, re.S
+        ):
+            name = model.lower().replace(" ", "-")
+            text_in, image_in, image_out = [
+                str(json.loads(v)["regional"]["us-east"])
+                for v in re.findall(r"data-amount='([^']+)'", body)
+            ]
+            yield (
+                name,
+                tariff(
+                    name,
+                    dict(input=text_in, image_input=image_in, image_output=image_out),
+                ),
+            )
+
+
+def recraft(text):
+    section = text.split("## Image editing models")[0]
+    section = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", section)
+    for row in tables(section):
+        if row["Model"].startswith("V"):
+            name = "recraft-" + row["Model"].lower().replace(" ", "-")
+            yield (
+                name,
+                tariff(
+                    name, {"image": usd(row["Price"].removeprefix("\\"))}, unit="image"
+                ),
+            )
+
+
+def krea(text):
+    for variant, endpoint in re.findall(
+        r"\| \*\*(\w+)\*\* \| `POST /generate/image/krea/krea-2/([\w-]+)`", text
+    ):
+        line = next(
+            l for l in text.splitlines() if l.startswith(f"| **{variant}** | \\$")
+        )
+        rates = [usd(c.strip().removeprefix("\\")) for c in line.split("|")[2:-1]]
+        yield (
+            "krea-2-" + endpoint,
+            issue(
+                dict(zip(("text", "style", "moodboard"), rates, strict=True)),
+                "美元/张，情绪板与风格同时使用时按情绪板计价",
+            ),
+        )
+
+
+def ideogram(text):
+    groups = {}
+    for row in re.findall(r'<tr class="pricing-catalog-offering".*?</tr>', text, re.S):
+        match = re.search(
+            r"<span>((?:Ideogram [\d.]+a?|P-Image Ideogram)[^<]*)</span><code>([^<]+)</code>",
+            row,
+        )
+        if match:
+            label, path = match.groups()
+            model = re.match(r"Ideogram [\d.]+a?|P-Image Ideogram", label)[0]
+            price = re.search(r'data-pricing-price="US \$([\d.]+)"', row)
+            if price:
+                groups.setdefault(model.lower().replace(" ", "-"), []).append(
+                    dict(option=label, endpoint=path, usd=price[1])
+                )
+    for name, options in groups.items():
+        yield name, issue(options, "按接口、质量和尺寸分档，保留各档美元报价")
+
+
+def bfl(text):
+    page = visible_text(text)
+    for variant, first, extra, ref in re.findall(
+        r"FLUX\.2 \[(\w+\](?: [49]B)?) 1st MP \$([\d.]+) Add'l MP \$([\d.]+) Ref img \$([\d.]+) /MP",
+        page,
+    ):
+        name = "flux-2-" + variant.replace("]", "").lower().replace(" ", "-")
+        yield (
+            name,
+            issue(
+                dict(first_mp=first, additional_mp=extra, reference_mp=ref),
+                "美元/百万像素，首档、增量和参考图分开计费",
+            ),
+        )
+    for model, grid in re.findall(
+        r"(FLUX 3 Image(?: Klein)?) ((?:(?:768 × 768|[\d.]+K) \$[\d.]+ /img )+)", page
+    ):
+        yield (
+            model.lower().replace(" ", "-"),
+            issue(
+                dict(re.findall(r"(768 × 768|[\d.]+K) \$([\d.]+) /img", grid)),
+                "美元/张，按输出分辨率分档",
+            ),
+        )
+
+
+def pruna(text):
+    models, prices = (
+        visible_text(text)
+        .split("Model Model ", 1)[1]
+        .split(" Price from Price from ", 1)
+    )
+    names = re.findall(r"(P-[\w-]+(?: LoRA| Trainer)?) \1(?= |$)", models)
+    # The responsive layout repeats the two-part try-on rate.
+    rates = re.split(r"(?<!&) (?=\$)", prices.split(" Inference Providers", 1)[0])
+    rates = [
+        rate
+        for i, rate in enumerate(rates)
+        if not ("first garment" in rate and i and rate == rates[i - 1])
+    ]
+    for name, rate in zip(names, rates, strict=True):
+        if name in ("P-Image", "P-Image-2", "P-Image-Edit"):
+            yield (
+                name.lower(),
+                issue(rate, "原厂按输出图片公布起价，需核实适用条件"),
+            )
+
+
+PARSERS.update(
+    bfl=bfl,
+    ideogram=ideogram,
+    krea=krea,
+    recraft=recraft,
+    pruna=pruna,
+    meta=meta,
+    microsoft=microsoft,
+)
