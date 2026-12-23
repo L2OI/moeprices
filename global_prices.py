@@ -91,8 +91,8 @@ CLAUDE_IDS = {
     for family, versions in {
         "Fable": ["5.2", "5.1", "5"],
         "Mythos": ["5.2", "5.1", "5"],
-        "Opus": ["5.5", "5", "4.8", "4.7", "4.6"],
-        "Sonnet": ["5.5", "5", "4.6"],
+        "Opus": ["5.6", "5.5", "5", "4.8", "4.7", "4.6"],
+        "Sonnet": ["5.6", "5.5", "5", "4.6"],
         "Haiku": ["5.5"],
     }.items()
     for version in versions

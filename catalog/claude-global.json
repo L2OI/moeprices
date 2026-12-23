@@ -1,8 +1,8 @@
 {
   "currency": "USD",
   "evidence": {
-    "observed_at": "2026-12-20T16:17:50+00:00",
-    "sha256": "6a0af8753acf19844612b1de8a4594c15db72301e46071c5ddb196ab93c4e99f",
+    "observed_at": "2026-12-23T04:13:18+00:00",
+    "sha256": "04f664dbf11c8bcafb8317f951666f3b4d736c542b754cb82b47c92933d7d5c2",
     "source": "claude-global",
     "url": "https://platform.claude.com/docs/en/about-claude/pricing.md"
   },
@@ -178,6 +178,19 @@
       "rules": [],
       "unit": "million_tokens"
     },
+    "claude-opus-5-6": {
+      "base": {
+        "cache_read": "0.20",
+        "cache_write_1h": "8",
+        "cache_write_5m": "5",
+        "input": "4",
+        "output": "20"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
     "claude-sonnet-4-6": {
       "base": {
         "cache_read": "0.30",
@@ -205,6 +218,19 @@
       "unit": "million_tokens"
     },
     "claude-sonnet-5-5": {
+      "base": {
+        "cache_read": "0.10",
+        "cache_write_1h": "4",
+        "cache_write_5m": "2.50",
+        "input": "2",
+        "output": "10"
+      },
+      "notes": [],
+      "requires": [],
+      "rules": [],
+      "unit": "million_tokens"
+    },
+    "claude-sonnet-5-6": {
       "base": {
         "cache_read": "0.10",
         "cache_write_1h": "4",

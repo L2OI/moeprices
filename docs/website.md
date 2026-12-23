@@ -16,6 +16,10 @@ git diff -- catalog/qwen-cn.json
 & $py website.py build
 ```
 
+### 官方新增模型自动入库
+
+官方来源新增已正式可用（generally available）的模型时，维护者或 Bot 应自行核对官方 API 调用名和价格，把新模型写入 `catalog/<来源键>.json`，直接提交到 `main`，无需等待用户确认。若代码中的名称映射缺少新型号，导致 `stage` 失败或新型号停在复核项（例如 Claude 新版本不在 `global_prices.CLAUDE_IDS`，报“核对官方 ID 或档位”），先在官方模型文档核实调用名，补上名称映射，重新采集解析（`observations.json` 保存的是解析结果，改映射后需重新 `sync`），再 `stage` 并核对差异。只补已核实的正式型号；Preview、限量开放、公告称尚未上线或调用名无法确认的型号仍保留复核并单独报告。映射或解析代码的修改与目录更新一并提交，并在报告中说明。
+
 `stage` 只读本地 observations，不能证明本轮采集成功。先确认时间及原文。无参数表示全部来源，需要完整快照。旧记录消失会阻止写入，核实下架后单独审核变更。`skipped` 未进入目录，须查看 auto 报告和原文。不要提交登录凭据、work、dist 或私有配置。无本机代理的独立运行器需按其网络设置 MOEPRICES_PROXY。
 
 ## 发布与回滚
