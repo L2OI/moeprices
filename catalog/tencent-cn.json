@@ -1,8 +1,8 @@
 {
   "currency": "CNY",
   "evidence": {
-    "observed_at": "2026-12-20T16:17:33+00:00",
-    "sha256": "f0662cbfa124adee1da9f3151cf3ec073383df162787b7217bdffd9976962394",
+    "observed_at": "2026-12-23T17:22:10+00:00",
+    "sha256": "6a4f20949bd5cbbfdce1a0acf28566f1dc449fd8f793ed17dd78e66f9a1840a5",
     "source": "tencent-cn",
     "url": "https://cloud.tencent.com/document/product/1823/130055"
   },
@@ -115,17 +115,6 @@
         "cache_read": "0.02",
         "input": "0.5",
         "output": "2"
-      },
-      "notes": [],
-      "requires": [],
-      "rules": [],
-      "unit": "million_tokens"
-    },
-    "hy4-preview": {
-      "base": {
-        "cache_read": "0.3",
-        "input": "6",
-        "output": "18"
       },
       "notes": [],
       "requires": [],
